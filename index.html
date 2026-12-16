@@ -151,13 +151,13 @@ button.quiet,.back-projects{border-color:transparent}
 </style></head>
 <body>
 <section id="landing" class="landing" aria-label="Project selection">
- <header class="landing-header"><div><div class="brand">YIHUI</div><div class="brandline">R&amp;D · v0.15</div></div><div class="row landing-tools"><button onclick="backup()">Export JSON</button><button onclick="document.getElementById('file').click()">Restore</button><button onclick="openProjects()">Manage projects</button></div></header>
- <main class="landing-content"><div class="landing-heading"><div><h1>Projects</h1><p class="muted">Select a drink to continue its development.</p></div><button class="primary" onclick="openProjects(true)">+ New project</button></div><div id="landingProjects" class="project-grid"></div><button id="landingStatus" class="status landing-status sync-status" onclick="openSyncDetails()" aria-live="polite" title="Open sync details">Local workspace</button></main>
+ <header class="landing-header"><div><div class="brand">YIHUI</div><div class="brandline">R&amp;D · v0.16</div></div><div class="row landing-tools"><button onclick="openProjects()">Manage projects</button></div></header>
+ <main class="landing-content"><div class="landing-heading"><div><h1>Projects</h1><p class="muted">Select a drink to continue its development.</p></div><button class="primary" onclick="openProjects(true)">+ New project</button></div><div id="landingProjects" class="project-grid"></div><button id="landingStatus" class="status landing-status sync-status" onclick="openSyncDetails()" aria-live="polite" title="Open sync and data backup settings">Local workspace</button></main>
 </section>
 <div class="shell" id="workspace" hidden>
-<aside class="sidebar" id="sidebar"><div class="brandwrap"><div><div class="brand">YIHUI</div><div class="brandline">R&amp;D · v0.15</div></div><button class="mobile-menu" id="menubtn" onclick="toggleMenu()" aria-expanded="false">Menu ▾</button></div>
+<aside class="sidebar" id="sidebar"><div class="brandwrap"><div><div class="brand">YIHUI</div><div class="brandline">R&amp;D · v0.16</div></div><button class="mobile-menu" id="menubtn" onclick="toggleMenu()" aria-expanded="false">Menu ▾</button></div>
 <div class="projectpicker"><button class="back-projects" onclick="goHome()">← All projects</button><select id="projects" aria-label="Select project" onchange="switchProject(this.value)"></select><button class="projectmanage" onclick="openProjects()">Manage projects</button></div>
-<nav id="nav" aria-label="Workflow"></nav><div class="sidebarfoot"><div class="row"><button onclick="backup()">Export JSON</button><button onclick="document.getElementById('file').click()">Restore</button></div><button id="status" class="status sync-status" onclick="openSyncDetails()" aria-live="polite" title="Open sync details">Local workspace</button></div></aside>
+<nav id="nav" aria-label="Workflow"></nav><div class="sidebarfoot"><button id="status" class="status sync-status" onclick="openSyncDetails()" aria-live="polite" title="Open sync and data backup settings">Local workspace</button></div></aside>
 <main class="content"><div class="pagehead"><div class="grow"><h1 id="projectTitle"></h1></div><div class="toolbar"><select id="versions" aria-label="Active iteration" onchange="selectVersion(+this.value)"></select><button class="primary" onclick="branch()">+ New iteration</button></div></div><div id="app" class="screen"></div></main>
 </div>
 <input id="file" type="file" accept=".json,application/json" hidden onchange="restore(event)">
@@ -168,6 +168,7 @@ button.quiet,.back-projects{border-color:transparent}
  <p id="syncError" class="sync-error" hidden></p>
  <div id="syncConflict" class="stack sync-panel" hidden><strong>Cloud and local changes differ</strong><p class="sync-help">Sync is paused to avoid losing either workspace. Export either version before deciding which to keep.</p><div class="row"><button onclick="backup()">Export local</button><button onclick="backupCloud()">Export cloud</button></div><div class="row"><button onclick="useCloudCopy()">Use cloud version</button><button class="danger" onclick="keepLocalCopy()">Keep local version</button></div></div>
  <button id="syncRetry" onclick="startSync()" hidden>Retry connection</button>
+ <details id="backupTools" class="backup-tools"><summary>Data &amp; Backup</summary><div class="stack"><p class="sync-help">Export a backup for safekeeping, or restore an existing workspace from a JSON file.</p><div class="row"><button onclick="backup()">Export JSON</button><button onclick="$('file').click()">Restore</button></div></div></details>
  </div></dialog>
 <noscript><p style="padding:20px">This app needs JavaScript. If you are viewing a downloaded HTML preview, open it in a browser or host it on GitHub Pages.</p></noscript>
 <script src="./firebase-config.js"></script>
@@ -444,7 +445,7 @@ function draw(){
  drawTimeline();drawRobust();
 }
 function backup(){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=url;a.download='yihui-rd-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-async function restore(e){try{const f=e.target.files[0];if(!f)return;let x=migrate(JSON.parse(await f.text()));if(confirm('Replace this workspace with the backup?')){db=x;db.active=-1;tab=0;render(true)}}catch(err){alert('Could not restore: '+err.message)}finally{e.target.value=''}}
+async function restore(e){try{const f=e.target.files[0];if(!f)return;let x=migrate(JSON.parse(await f.text()));if(confirm('Replace this workspace with the backup?')){db=x;db.active=-1;tab=0;if($('syncDialog').open)$('syncDialog').close();render(true)}}catch(err){alert('Could not restore: '+err.message)}finally{e.target.value=''}}
 /* Firebase sync: anonymous authentication in the background; no device approval. */
 const FIREBASE_CONFIG=window.YIHUI_RND_FIREBASE_CONFIG||null;
 const SYNC_KEY=STORAGE+'-sync';
@@ -557,7 +558,7 @@ async function startSync(){
   });
  }catch(e){if(generation===sync.generation){sync.error=e;sync.ready=false;syncStatus('Saved locally · Sync unavailable')}}
 }
-function openSyncDetails(){drawSyncDetails();$('syncDialog').showModal()}
+function openSyncDetails(){$('backupTools').open=false;drawSyncDetails();$('syncDialog').showModal()}
 function drawSyncDetails(){
  $('syncPhase').textContent=sync.phase;
  $('syncSetup').hidden=sync.configured;

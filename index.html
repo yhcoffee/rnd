@@ -140,7 +140,7 @@ button.quiet,.back-projects{border-color:transparent}
  .landing-heading h1{font-size:30px}
  h2{font-size:19px}
 }
-/* Nonintrusive sync status and device approval details. */
+/* Nonintrusive sync status and connection details. */
 .sync-status{min-height:0;padding:0;border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:500;line-height:1.5;text-align:left;text-decoration:underline;text-underline-offset:3px;justify-self:start}
 .sync-status:hover{background:transparent;color:var(--ink)}
 .sync-help{font-size:13px;color:var(--muted)}
@@ -151,11 +151,11 @@ button.quiet,.back-projects{border-color:transparent}
 </style></head>
 <body>
 <section id="landing" class="landing" aria-label="Project selection">
- <header class="landing-header"><div><div class="brand">YIHUI</div><div class="brandline">R&amp;D · v0.14</div></div><div class="row landing-tools"><button onclick="backup()">Export JSON</button><button onclick="document.getElementById('file').click()">Restore</button><button onclick="openProjects()">Manage projects</button></div></header>
+ <header class="landing-header"><div><div class="brand">YIHUI</div><div class="brandline">R&amp;D · v0.15</div></div><div class="row landing-tools"><button onclick="backup()">Export JSON</button><button onclick="document.getElementById('file').click()">Restore</button><button onclick="openProjects()">Manage projects</button></div></header>
  <main class="landing-content"><div class="landing-heading"><div><h1>Projects</h1><p class="muted">Select a drink to continue its development.</p></div><button class="primary" onclick="openProjects(true)">+ New project</button></div><div id="landingProjects" class="project-grid"></div><button id="landingStatus" class="status landing-status sync-status" onclick="openSyncDetails()" aria-live="polite" title="Open sync details">Local workspace</button></main>
 </section>
 <div class="shell" id="workspace" hidden>
-<aside class="sidebar" id="sidebar"><div class="brandwrap"><div><div class="brand">YIHUI</div><div class="brandline">R&amp;D · v0.14</div></div><button class="mobile-menu" id="menubtn" onclick="toggleMenu()" aria-expanded="false">Menu ▾</button></div>
+<aside class="sidebar" id="sidebar"><div class="brandwrap"><div><div class="brand">YIHUI</div><div class="brandline">R&amp;D · v0.15</div></div><button class="mobile-menu" id="menubtn" onclick="toggleMenu()" aria-expanded="false">Menu ▾</button></div>
 <div class="projectpicker"><button class="back-projects" onclick="goHome()">← All projects</button><select id="projects" aria-label="Select project" onchange="switchProject(this.value)"></select><button class="projectmanage" onclick="openProjects()">Manage projects</button></div>
 <nav id="nav" aria-label="Workflow"></nav><div class="sidebarfoot"><div class="row"><button onclick="backup()">Export JSON</button><button onclick="document.getElementById('file').click()">Restore</button></div><button id="status" class="status sync-status" onclick="openSyncDetails()" aria-live="polite" title="Open sync details">Local workspace</button></div></aside>
 <main class="content"><div class="pagehead"><div class="grow"><h1 id="projectTitle"></h1></div><div class="toolbar"><select id="versions" aria-label="Active iteration" onchange="selectVersion(+this.value)"></select><button class="primary" onclick="branch()">+ New iteration</button></div></div><div id="app" class="screen"></div></main>
@@ -165,7 +165,6 @@ button.quiet,.back-projects{border-color:transparent}
 <dialog id="syncDialog" class="sync-dialog"><div class="cardhead"><h2>Workspace sync</h2><button class="quiet" onclick="$('syncDialog').close()">Close</button></div>
  <div class="stack"><p id="syncPhase" role="status"></p>
  <p id="syncSetup" class="sync-help" hidden>Firebase has not been configured. Your changes stay in this browser. Export JSON to move a workspace between devices.</p>
- <div id="syncDevice" class="stack sync-panel" hidden><p class="sync-help">To enable sync on a new browser, add this device ID to the approved devices in Firebase once. No username or password is required.</p><label for="syncDeviceId">Device ID</label><div class="row"><input id="syncDeviceId" class="grow" readonly><button id="copyDevice" onclick="copyDeviceId()">Copy</button></div></div>
  <p id="syncError" class="sync-error" hidden></p>
  <div id="syncConflict" class="stack sync-panel" hidden><strong>Cloud and local changes differ</strong><p class="sync-help">Sync is paused to avoid losing either workspace. Export either version before deciding which to keep.</p><div class="row"><button onclick="backup()">Export local</button><button onclick="backupCloud()">Export cloud</button></div><div class="row"><button onclick="useCloudCopy()">Use cloud version</button><button class="danger" onclick="keepLocalCopy()">Keep local version</button></div></div>
  <button id="syncRetry" onclick="startSync()" hidden>Retry connection</button>
@@ -446,7 +445,7 @@ function draw(){
 }
 function backup(){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=url;a.download='yihui-rd-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 async function restore(e){try{const f=e.target.files[0];if(!f)return;let x=migrate(JSON.parse(await f.text()));if(confirm('Replace this workspace with the backup?')){db=x;db.active=-1;tab=0;render(true)}}catch(err){alert('Could not restore: '+err.message)}finally{e.target.value=''}}
-/* Firebase sync: no sign-in screen, device approval through RTDB rules. */
+/* Firebase sync: anonymous authentication in the background; no device approval. */
 const FIREBASE_CONFIG=window.YIHUI_RND_FIREBASE_CONFIG||null;
 const SYNC_KEY=STORAGE+'-sync';
 const EMPTY_PAYLOAD=JSON.stringify({projects:[]});
@@ -481,7 +480,7 @@ function syncObserve(){
  if(sync.applying)return;
  if(!sync.configured){syncStatus('Saved locally · Firebase setup required');return}
  if(sync.conflict){syncStatus('Sync paused · Resolve conflict');return}
- if(!sync.ready){if(sync.uid&&sync.error)syncStatus('Saved locally · Device approval required');return}
+ if(!sync.ready){if(sync.uid&&sync.error)syncStatus('Saved locally · Check Firebase setup');return}
  if(workspacePayload()===sync.base?.payload){syncStatus(sync.connected?'Synced':'Offline · Saved locally');return}
  syncStatus(sync.connected?'Saving changes…':'Offline · Changes saved locally');
  if(sync.connected&&!sync.sending){clearTimeout(sync.timer);sync.timer=setTimeout(pushWorkspace,650)}
@@ -554,7 +553,7 @@ async function startSync(){
    try{handleRemote(readRemote(snapshot.val()))}catch(e){sync.error=e;sync.ready=false;syncStatus('Saved locally · Cloud data needs attention')}
   },error=>{
    if(generation!==sync.generation)return;
-   sync.error=error;sync.ready=false;syncStatus('Saved locally · Device approval required')
+   sync.error=error;sync.ready=false;syncStatus('Saved locally · Check Firebase setup')
   });
  }catch(e){if(generation===sync.generation){sync.error=e;sync.ready=false;syncStatus('Saved locally · Sync unavailable')}}
 }
@@ -562,15 +561,12 @@ function openSyncDetails(){drawSyncDetails();$('syncDialog').showModal()}
 function drawSyncDetails(){
  $('syncPhase').textContent=sync.phase;
  $('syncSetup').hidden=sync.configured;
- $('syncDevice').hidden=!sync.uid;
- $('syncDeviceId').value=sync.uid||'';
  $('syncRetry').hidden=!sync.configured;
  $('syncConflict').hidden=!sync.conflict;
  const msg=$('syncError');msg.hidden=!sync.error;msg.textContent=sync.error?String(sync.error.message||sync.error):'';
 }
-async function copyDeviceId(){if(!sync.uid)return;try{await navigator.clipboard.writeText(sync.uid);$('copyDevice').textContent='Copied'}catch(_){$('syncDeviceId').select();$('copyDevice').textContent='Select & copy'}}
 function useCloudCopy(){if(!sync.conflict||!confirm('Replace local changes with the cloud workspace? Export your local backup first if needed.'))return;const remote=sync.conflict;sync.conflict=null;applyRemote(remote);syncObserve()}
-function keepLocalCopy(){if(!sync.conflict||!confirm('Replace the cloud workspace with this device’s local data? This affects every approved device. Export a backup of the cloud version first if needed.'))return;const remote=sync.conflict;sync.conflict=null;setBase(remote.revision,remote.payload);syncObserve()}
+function keepLocalCopy(){if(!sync.conflict||!confirm('Replace the cloud workspace with this device’s local data? This affects everyone using the shared workspace. Export a backup of the cloud version first if needed.'))return;const remote=sync.conflict;sync.conflict=null;setBase(remote.revision,remote.payload);syncObserve()}
 function backupCloud(){if(!sync.conflict)return;const url=URL.createObjectURL(new Blob([sync.conflict.payload],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='yihui-rd-cloud-backup.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 
 if(innerWidth<=780)$('sidebar').classList.remove('open');

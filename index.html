@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f6f4"><title>YIHUI · R&amp;D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Nixie+One&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f6f4;--paper:#fff;--ink:#171717;--muted:#6d6d69;--line:#dededa;--soft:#efefec;--r:11px;--green:#376b53}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "DM Sans",Arial,system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,input,select,textarea{border:1px solid var(--line);border-radius:7px;background:white;padding:10px 12px;min-width:0}button{cursor:pointer;font-weight:500;line-height:1.3;min-height:40px;transition:background .15s,border-color .15s,transform .15s}button:hover{background:var(--soft);border-color:#aaa}button:active{transform:translateY(1px)}button.primary{background:var(--ink);color:white;border-color:var(--ink)}button.primary:hover{background:#424242}button:disabled{opacity:.45;cursor:not-allowed}button.quiet{background:transparent;border-color:transparent;color:var(--muted)}button.danger{color:#963f38}input,select,textarea{width:100%;outline:none}input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid #777;outline-offset:2px}select{appearance:none;-webkit-appearance:none;padding-right:38px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23555' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;background-size:16px}select option{color:#222}textarea{resize:vertical;min-height:86px}input[type=range]{accent-color:#333;padding:0;display:block;height:26px;border:0;background:none}input[type=checkbox]{width:16px;height:16px;accent-color:#333;margin:0;flex-shrink:0}label{font-size:12px;color:var(--muted);display:block;font-weight:500;margin:0 0 5px}h1,h2,h3,p{margin:0}h1{font-size:27px;line-height:1.2;font-weight:600;letter-spacing:-.7px;overflow-wrap:anywhere}h2{font-size:17px;font-weight:600;line-height:1.4}h3{font-size:14px;font-weight:600}small,.muted{color:var(--muted);font-size:12px}small{line-height:1.45}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.spread{justify-content:space-between}.grow{flex:1;min-width:0}.stack{display:grid;gap:12px}.field{min-width:0}.fields2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;min-width:0}.card+.card{margin-top:12px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}.cardhead p{margin-top:3px}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tag{display:inline-flex;align-items:center;border:1px solid var(--line);padding:4px 8px;border-radius:5px;font-size:11px;font-weight:600;line-height:1.2;color:var(--muted);white-space:nowrap}.tag.release{color:var(--green);border-color:#a7c2b4;background:#f1f7f3}.divider{height:1px;background:var(--line);margin:14px 0}.right{margin-left:auto}.empty{border:1px dashed var(--line);padding:16px;border-radius:7px;text-align:center;color:var(--muted);font-size:13px}.shell{max-width:1530px;margin:auto;display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:22px;padding:24px 16px}.brand{font-size:24px;letter-spacing:5px;font-weight:400;line-height:1.2}.brandline{font-size:11px;letter-spacing:1px;color:#666;margin-top:5px}.projectpicker{display:grid;gap:7px}.projectpicker select{font-weight:600}.projectmanage{font-size:12px;text-align:left;width:100%}nav{display:grid;gap:4px}nav button{text-align:left;border:0;background:transparent;padding:13px 12px;font-size:14px;color:#5c5c59;display:flex;align-items:center;gap:9px}nav button.active{background:#242424;color:white}nav button span{font-size:11px;opacity:.6;min-width:19px;font-variant-numeric:tabular-nums}.sidebarfoot{margin-top:auto;display:grid;gap:8px}.sidebarfoot .row button{font-size:12px;padding:8px;flex:1;min-height:34px}.content{padding:24px clamp(16px,3vw,38px) 48px;min-width:0}.pagehead{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}.pagehead .toolbar select{width:110px}.pagehead .toolbar button{white-space:nowrap}.pagehead small{display:block;margin-top:5px}.screen.enter{animation:enter .24s cubic-bezier(.2,.65,.3,1) both}@keyframes enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.graphgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.graphbox{border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}.graphbox h3{margin-bottom:4px}.radar{width:100%;display:block;max-width:350px;margin:auto}.legend{display:flex;gap:7px 14px;flex-wrap:wrap;justify-content:center;min-height:20px;align-items:center}.legend span{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#555}.swatch{display:inline-block;width:14px;height:3px;border-radius:3px;flex-shrink:0}.swatch.dashed{height:0;border-top:2px dashed #969696;background:transparent!important}.scoregrid{display:grid;gap:5px;margin-top:8px}.scorerow{display:grid;grid-template-columns:minmax(74px,108px) 1fr 43px;align-items:center;gap:8px;min-height:31px}.scorerow label{margin:0;font-size:12px}.scoreval{font-size:12px;font-variant-numeric:tabular-nums;text-align:right;font-weight:500}.scoreval button{font-size:11px;padding:3px 5px;border:0;min-height:25px;color:var(--muted)}.scalehead{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:5px}.chartscroll{overflow-x:auto;max-width:100%;scrollbar-width:thin}.timeline{display:block;width:100%;min-width:0}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--muted);font-size:12px;font-weight:500}td:first-child,th:first-child{padding-left:0}td:last-child,th:last-child{padding-right:0}td input,td select{padding:8px;min-height:38px}td select{padding-right:34px}td button.remove{padding:7px 10px;min-height:36px;color:#777}td .smallnum{width:84px}details{border:1px solid var(--line);border-radius:8px;padding:11px 13px}details summary{cursor:pointer;font-weight:600;color:#454545;list-style:none;display:flex;justify-content:space-between;align-items:center}details summary::after{content:"+";font-size:18px;font-weight:400;color:#777}details[open] summary::after{content:"−"}details[open] summary{margin-bottom:13px}.tree-scroll{overflow:auto;border:1px solid var(--line);border-radius:8px;background:radial-gradient(#d9d9d4 .7px,transparent .7px) 0 0/14px 14px;max-height:430px;min-height:125px}.tree{position:relative;min-height:124px}.tree svg{position:absolute;inset:0;pointer-events:none}.node{position:absolute;width:110px;min-height:54px;padding:7px 9px;background:white;text-align:left;box-shadow:0 2px 4px #00000009;border:1px solid #c9c9c3;display:flex;flex-direction:column;justify-content:center;gap:2px;font-variant-numeric:tabular-nums}.node strong{font-size:14px}.node small{font-size:10px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}.node.selected{background:#262626;color:white;border-color:#262626}.node.selected small{color:#dedede}.node.released:not(.selected){border-color:#779b88;background:#f5faf6}.node.compared{box-shadow:0 0 0 2px var(--node-color,#888)}.comparelist{display:flex;flex-wrap:wrap;gap:7px}.checkpill{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:7px;padding:7px 9px;font-size:12px;margin:0;color:var(--ink);cursor:pointer}.checkpill:has(input:checked){background:#f3f3f1;border-color:#a8a8a3}.treeinfo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.treeinfo .grow{min-width:170px}.mobile-menu{display:none}dialog{width:min(470px,calc(100% - 24px));padding:20px;border:1px solid #ccc;border-radius:13px;color:var(--ink);box-shadow:0 20px 70px #0002;max-height:85vh}dialog::backdrop{background:#0005}dialog .cardhead{margin-bottom:18px}dialog .projectrow{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}dialog .projectrow button{font-size:12px}.mobile-editor input{min-width:0}.tablewrap table{table-layout:auto}.tablewrap td{min-width:0}.tablewrap td:nth-child(1){min-width:120px}.tablewrap td:nth-child(3) select{min-width:110px}.timeline-tools{margin-top:10px}.status{font-size:11px;color:var(--muted)}.padtop{margin-top:12px}.scoretitle{display:flex;justify-content:space-between;align-items:center;gap:8px}.targetnote{font-size:11px;color:#777;display:block;margin-top:8px}.scrolltable{overflow:auto}.scrolltable table{white-space:nowrap}.readiness{font-size:12px;padding:8px 10px;background:var(--soft);border-radius:6px;color:var(--muted)}
+@media(max-width:780px){.shell{display:block}.sidebar{height:auto;position:static;padding:14px 12px;gap:10px;border-right:0;border-bottom:1px solid var(--line)}.brand{font-size:21px}.brandline{font-size:10px}.sidebar .brandwrap{display:flex;justify-content:space-between;align-items:center}.projectpicker{display:flex;align-items:center;gap:7px}.projectpicker select{flex:1;min-width:0}.projectmanage{width:auto;white-space:nowrap}.sidebarfoot{display:none}.sidebar.open .sidebarfoot{display:grid}.mobile-menu{display:block}.sidebar:not(.open) nav{display:none}.sidebar.open nav{grid-template-columns:1fr 1fr}.sidebar nav button{min-height:44px}.content{padding:15px 12px 32px}.pagehead{gap:9px;margin-bottom:14px}.pagehead h1{font-size:24px}.pagehead .toolbar{width:100%}.pagehead .toolbar select{flex:1}.card{padding:13px}.graphgrid,.fields2{grid-template-columns:1fr}.graphbox{padding:10px}.radar{max-width:340px}.mobile-editor,.mobile-editor tbody,.mobile-editor tr,.mobile-editor td{display:block;width:100%}.mobile-editor thead{display:none}.mobile-editor tr{padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.mobile-editor td{padding:0;border:0;min-width:0!important}.mobile-editor td:nth-child(3) select{min-width:0}.mobile-editor td.wide{grid-column:1/-1}.mobile-editor td::before{content:attr(data-label);display:block;font-size:11px;color:var(--muted);margin-bottom:3px}.mobile-editor td .smallnum{width:100%}.mobile-editor td:last-child button{width:100%}.mobile-editor td:last-child{grid-column:1/-1}.mobile-editor td select{font-size:16px}input,textarea,select{font-size:16px}button{min-height:44px}input[type=range]{height:35px}.scorerow{min-height:35px}.scoreval button{min-height:30px}.treeinfo .grow{flex-basis:100%}.treeinfo button{flex:1}.actions button{flex:1}.tablewrap{overflow:visible}.cardhead{gap:8px}.cardhead button{flex-shrink:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.mobile-tree{display:none}
+@media(max-width:780px){
+ .desktop-tree{display:none}
+ .mobile-tree{display:flex;flex-direction:column;gap:5px;width:100%;max-height:min(440px,55vh);overflow-y:auto;overflow-x:hidden;padding:8px 8px 8px 4px;border:1px solid var(--line);border-radius:8px;background:#fafaf8;overscroll-behavior:contain;scrollbar-width:thin}
+ .mobile-tree-row{display:flex;align-items:center;gap:5px;padding-left:var(--depth);min-width:0;position:relative}
+ .branch-mark{width:14px;flex:0 0 14px;height:44px;position:relative}
+ .branch-mark::before{content:'';position:absolute;left:4px;top:50%;width:6px;height:6px;transform:translateY(-50%);background:#777;border-radius:50%}
+ .branch-mark.child::after{content:'';position:absolute;width:10px;height:27px;border-left:1px solid #c6c6bf;border-bottom:1px solid #c6c6bf;left:0;top:-4px;border-bottom-left-radius:4px}
+ .mobile-node{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;flex:1;padding:7px 9px;min-height:48px;border-radius:7px;background:#fff;text-align:left}
+ .mobile-node.selected{background:#242424;color:#fff;border-color:#242424}
+ .mobile-node.compared{border-left:4px solid var(--node-color,#777)}
+ .mobile-node.released:not(.selected){border-color:#88a798;background:#f5faf6}
+ .mobile-node-main{display:flex;flex-direction:column;min-width:0;gap:1px}
+ .mobile-node strong{font-size:14px;line-height:1.15}
+ .mobile-node .node-label{font-size:10px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mobile-node-parent{font-size:10px;white-space:nowrap;color:#777;flex-shrink:0}
+ .mobile-node.selected .mobile-node-parent,.mobile-node.selected small{color:#ddd}
+ .mobile-tree-row:has(.mobile-node.selected) .branch-mark::before{background:#242424}
+}
+
+:root{--control-height:42px}
+.toolbar>button,.toolbar>select,.row>button,.row>input:not([type=range]):not([type=checkbox]),.row>select,.cardhead>button,.actions>button,.projectpicker>select,.projectmanage,dialog .projectrow>button{height:var(--control-height);min-height:var(--control-height);padding-top:0;padding-bottom:0;line-height:1.2}
+.toolbar>button,.row>button,.cardhead>button,.actions>button,dialog .projectrow>button{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.sidebarfoot .row>button{height:var(--control-height);min-height:var(--control-height)}
+.mobile-editor td input,.mobile-editor td select,.mobile-editor td button.remove{height:var(--control-height);min-height:var(--control-height);padding-top:0;padding-bottom:0;line-height:1.2}
+.mobile-editor td button.remove{padding-left:12px;padding-right:12px}
+.flavor-editor td .smallnum{width:72px}
+.flavor-editor .color-control{width:48px;min-width:48px;height:var(--control-height);min-height:var(--control-height);padding:5px!important;cursor:pointer;display:block}
+.color-control::-webkit-color-swatch-wrapper{padding:0}
+.color-control::-webkit-color-swatch{border:0;border-radius:4px}
+.color-control::-moz-color-swatch{border:0;border-radius:4px}
+button.danger{color:#963f38}
+.swatch.dashed{border-top:2px dashed currentColor}
+@media(min-width:781px){
+ .shell{max-width:none;margin:0;align-items:start}
+ .sidebar{position:sticky;top:0;left:0;align-self:start;height:100vh;height:100dvh;overflow-y:auto;z-index:10}
+ .sidebar>*{flex-shrink:0}
+ .content{width:100%;max-width:1310px;justify-self:center}
+ .pagehead .toolbar select{width:153px}
+}
+@media(max-width:780px){
+ :root{--control-height:44px}
+ .pagehead .toolbar select{min-width:0}
+ .flavor-editor td .smallnum{width:100%}
+ .flavor-editor td .color-control{width:100%}
+ .flavor-editor td:last-child{grid-column:auto;align-self:end}
+ .flavor-editor td:last-child::before{display:none}
+ .projectpicker{align-items:stretch}
+}
+
+.timeline-instructions{margin-bottom:7px}
+.peak-handle{cursor:grab;touch-action:none;outline:none;stroke-width:1.5px}
+.peak-handle:hover,.peak-handle:focus-visible{stroke-opacity:1;stroke-width:2px}
+.dragging .peak-handle{cursor:grabbing}
+.dragging{user-select:none;-webkit-user-select:none}
+.inherited-label{display:block;font-size:10px;margin-top:3px;color:var(--muted)}
+.inherited-label:empty{display:none}
+
+.endpoint-handle{cursor:ew-resize}
+.dragging .endpoint-handle{cursor:ew-resize}
+.timeline-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;min-height:30px;border:1px solid transparent;border-radius:6px;background:transparent;font-size:11px;color:#555;line-height:1.25}
+.timeline-chip.selected{border-color:#aaa;background:#f3f3f0;color:#242424}
+@media(max-width:780px){.timeline-chip{min-height:34px}}
+
+[hidden]{display:none!important}
+.landing{max-width:1160px;margin:auto;min-height:100vh;padding:0 30px 40px}
+.landing-header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:25px 0;border-bottom:1px solid var(--line)}
+.landing-tools{justify-content:flex-end}
+.landing-content{max-width:980px;margin:56px auto 0}
+.landing-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.landing-heading h1{font-size:34px;letter-spacing:-1px}
+.landing-heading .muted{margin-top:7px;font-size:13px}
+.landing-heading>button{min-height:var(--control-height);height:var(--control-height)}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.project-card{padding:18px;min-height:106px;height:auto;border-radius:10px;display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:left;background:#fff;transition:background .15s,border-color .15s,transform .15s}
+.project-card:hover{border-color:#868681;background:#fdfdfc;transform:translateY(-1px)}
+.project-card-main{min-width:0;display:flex;flex-direction:column;gap:8px}
+.project-card-name{font-size:18px;font-weight:600;letter-spacing:-.25px;line-height:1.3;overflow-wrap:anywhere}
+.project-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;color:var(--muted);font-size:12px}
+.project-card-arrow{font-size:21px;flex-shrink:0;color:#888}
+.landing-empty{grid-column:1/-1;padding:36px 20px;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:10px}
+.landing-empty p{margin-top:5px}
+.landing-status{margin-top:22px}
+.back-projects{height:var(--control-height);text-align:left;color:var(--muted);background:transparent;border-color:transparent;padding-left:3px}
+@media(max-width:780px){
+ .landing{padding:0 14px 30px}
+ .landing-header{align-items:flex-start;flex-direction:column;padding:18px 0;gap:12px}
+ .landing-tools{justify-content:flex-start;width:100%;gap:6px}
+ .landing-tools button{font-size:12px;flex:1;padding-left:7px;padding-right:7px}
+ .landing-content{margin-top:30px}
+ .landing-heading{margin-bottom:18px;gap:12px}
+ .landing-heading h1{font-size:29px}
+ .project-grid{grid-template-columns:minmax(0,1fr)}
+ .project-card{min-height:86px;padding:14px}
+ .projectpicker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ .projectpicker .back-projects{grid-column:1/-1;min-height:30px;height:30px;font-size:13px}
+}
+
+/* Shared YIHUI workspace visual language (Training / Team Calibration). */
+.brand{font-family:"Nixie One",Georgia,serif;font-weight:400;font-size:24px;letter-spacing:.16em;line-height:1.2;color:var(--ink)}
+.brandline{font:500 11px/1.4 "DM Sans",Arial,sans-serif;letter-spacing:.035em;color:var(--muted);margin-top:6px}
+h1,h2{font-family:"Nixie One",Georgia,serif;font-weight:400;color:var(--ink)}
+h1{font-size:clamp(29px,3.4vw,40px);line-height:1.2;letter-spacing:-.02em}
+h2{font-size:21px;line-height:1.35;letter-spacing:-.01em}
+.landing-heading h1{font-size:clamp(30px,3.4vw,43px);letter-spacing:-.02em}
+.sidebar{background:var(--soft)}
+.sidebar nav button{border:1px solid transparent;border-radius:8px;background:transparent;color:#555;font-weight:600}
+.sidebar nav button:hover{background:#e5e5e1}
+.sidebar nav button.active{background:#fff;border-color:#dededa;color:var(--ink);box-shadow:0 1px 2px #00000005}
+.sidebarfoot{border-top:1px solid var(--line);padding-top:14px}
+button,input,select,textarea{border-radius:8px;border-color:#d5d5d1}
+button{font-weight:600}
+button:hover{background:#f0f0ee;border-color:#b9b9b4}
+button.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+button.primary:hover{background:#363636;border-color:#363636}
+button.quiet,.back-projects{border-color:transparent}
+.project-card{border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.project-card:hover{border-color:#868681;background:#fdfdfc}
+.tag.release{color:var(--green);background:#f4faf5;border-color:#c7dbce}
+.node.selected,.mobile-node.selected{background:var(--ink);border-color:var(--ink);color:#fff}
+.node.released:not(.selected),.mobile-node.released:not(.selected){background:#f4faf5;border-color:#88a798}
+.timeline-chip{border-color:transparent}
+.timeline-chip.selected{background:#efefec;border-color:#aaa;color:var(--ink)}
+@media(max-width:780px){
+ .brand{font-size:22px}
+ .brandline{font-size:10px}
+ .pagehead h1{font-size:28px}
+ .landing-heading h1{font-size:30px}
+ h2{font-size:19px}
+}
+/* Nonintrusive sync status and device approval details. */
+.sync-status{min-height:0;padding:0;border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:500;line-height:1.5;text-align:left;text-decoration:underline;text-underline-offset:3px;justify-self:start}
+.sync-status:hover{background:transparent;color:var(--ink)}
+.sync-help{font-size:13px;color:var(--muted)}
+.sync-dialog .row input{font-family:monospace;font-size:12px}
+.sync-dialog .row button{white-space:nowrap}
+.sync-error{font-size:12px;color:#963f38;overflow-wrap:anywhere}
+.sync-dialog .sync-panel{border-top:1px solid var(--line);padding-top:12px}
+</style></head>
+<body>
+<section id="landing" class="landing" aria-label="Project selection">
+ <header class="landing-header"><div><div class="brand">YIHUI</div><div class="brandline">R&amp;D · v0.14</div></div><div class="row landing-tools"><button onclick="backup()">Export JSON</button><button onclick="document.getElementById('file').click()">Restore</button><button onclick="openProjects()">Manage projects</button></div></header>
+ <main class="landing-content"><div class="landing-heading"><div><h1>Projects</h1><p class="muted">Select a drink to continue its development.</p></div><button class="primary" onclick="openProjects(true)">+ New project</button></div><div id="landingProjects" class="project-grid"></div><button id="landingStatus" class="status landing-status sync-status" onclick="openSyncDetails()" aria-live="polite" title="Open sync details">Local workspace</button></main>
+</section>
+<div class="shell" id="workspace" hidden>
+<aside class="sidebar" id="sidebar"><div class="brandwrap"><div><div class="brand">YIHUI</div><div class="brandline">R&amp;D · v0.14</div></div><button class="mobile-menu" id="menubtn" onclick="toggleMenu()" aria-expanded="false">Menu ▾</button></div>
+<div class="projectpicker"><button class="back-projects" onclick="goHome()">← All projects</button><select id="projects" aria-label="Select project" onchange="switchProject(this.value)"></select><button class="projectmanage" onclick="openProjects()">Manage projects</button></div>
+<nav id="nav" aria-label="Workflow"></nav><div class="sidebarfoot"><div class="row"><button onclick="backup()">Export JSON</button><button onclick="document.getElementById('file').click()">Restore</button></div><button id="status" class="status sync-status" onclick="openSyncDetails()" aria-live="polite" title="Open sync details">Local workspace</button></div></aside>
+<main class="content"><div class="pagehead"><div class="grow"><h1 id="projectTitle"></h1></div><div class="toolbar"><select id="versions" aria-label="Active iteration" onchange="selectVersion(+this.value)"></select><button class="primary" onclick="branch()">+ New iteration</button></div></div><div id="app" class="screen"></div></main>
+</div>
+<input id="file" type="file" accept=".json,application/json" hidden onchange="restore(event)">
+<dialog id="projectDialog"><div class="cardhead"><h2 id="projectDialogTitle">Manage projects</h2><button class="quiet" onclick="closeProjects()">Close</button></div><div id="projectList"></div><form id="projectForm" class="stack padtop"><label for="newName">New project name</label><div class="row"><input id="newName" class="grow" required placeholder="Drink name"><button class="primary" type="submit">Add project</button></div></form></dialog>
+<dialog id="syncDialog" class="sync-dialog"><div class="cardhead"><h2>Workspace sync</h2><button class="quiet" onclick="$('syncDialog').close()">Close</button></div>
+ <div class="stack"><p id="syncPhase" role="status"></p>
+ <p id="syncSetup" class="sync-help" hidden>Firebase has not been configured. Your changes stay in this browser. Export JSON to move a workspace between devices.</p>
+ <div id="syncDevice" class="stack sync-panel" hidden><p class="sync-help">To enable sync on a new browser, add this device ID to the approved devices in Firebase once. No username or password is required.</p><label for="syncDeviceId">Device ID</label><div class="row"><input id="syncDeviceId" class="grow" readonly><button id="copyDevice" onclick="copyDeviceId()">Copy</button></div></div>
+ <p id="syncError" class="sync-error" hidden></p>
+ <div id="syncConflict" class="stack sync-panel" hidden><strong>Cloud and local changes differ</strong><p class="sync-help">Sync is paused to avoid losing either workspace. Export either version before deciding which to keep.</p><div class="row"><button onclick="backup()">Export local</button><button onclick="backupCloud()">Export cloud</button></div><div class="row"><button onclick="useCloudCopy()">Use cloud version</button><button class="danger" onclick="keepLocalCopy()">Keep local version</button></div></div>
+ <button id="syncRetry" onclick="startSync()" hidden>Retry connection</button>
+ </div></dialog>
+<noscript><p style="padding:20px">This app needs JavaScript. If you are viewing a downloaded HTML preview, open it in a browser or host it on GitHub Pages.</p></noscript>
+<script src="./firebase-config.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), STORAGE='yihui-rd-v1';
+const axes=['Sweetness','Acidity','Bitterness','Aroma','Body','Finish','Integration','Complexity','Continuity','Flavor'];
+const flavorAxes=[0,1,2,3,4], structuralAxes=[7,6,5,8,9];
+const roles=['Foundation','Identity','Bridge','Contrast','Counterbalance','Modifier','Finish'];
+const tabs=['Concept','Formulation','Sensory Lab','Target','Iteration','Approval'];
+const TARGET_TAB=3, ITERATION_TAB=4, APPROVAL_TAB=5;
+const palette=['#4b82a6','#ba8550','#65937e','#956da6','#bc666d','#6e8caa','#9d994b','#628d99'];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const copy=x=>JSON.parse(JSON.stringify(x));
+const blankScores=()=>axes.map(()=>null);
+const score=x=>x===null||x===undefined||x===''||!Number.isFinite(+x)?null:Math.max(0,Math.min(10,+x));
+const version=()=>({id:uid(),name:'V0.1',parent:null,parentId:null,ingredients:[],method:'',hypothesis:'',variable:'',observations:'',conclusion:'',scores:blankScores(),flavors:[],checks:{},robust:[null,null,null,null,null],cost:'',service:'',sop:'',label:''});
+const blank=()=>{const first=version();return {id:uid(),name:'Untitled drink',concept:'',inspiration:'',intended:'',identity:'',opening:'',middle:'',finish:'',targetEnabled:true,target:blankScores(),targetFlavors:[],versions:[first],selected:0,relations:[],approved:null,versionCounters:{0:1},compareIds:[first.id],compareTarget:true}};
+function scores(a){return axes.map((_,i)=>score(a?.[i]))}
+function normalizeColor(c){return typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)?c.toLowerCase():null}
+function chooseFlavorColor(rows){const used=new Set(rows.map(f=>normalizeColor(f.color)).filter(Boolean));return palette.find(c=>!used.has(c))||palette[rows.length%palette.length]}
+function initializeFlavorColors(project){
+ function assign(rows,seed=new Map()){const byName=new Map(seed),used=[];for(const f of rows){const name=String(f.name??'').trim();f.color=normalizeColor(f.color)||(name&&byName.get(name))||chooseFlavorColor([...used,...Array.from(byName.values()).map(color=>({color}))]);used.push(f);if(name&&!byName.has(name))byName.set(name,f.color)}return byName}
+ const targetColors=assign(project.targetFlavors);
+ project.versions.forEach(ver=>assign(ver.flavors,targetColors));
+ if(project.approved&&Array.isArray(project.approved.flavors))assign(project.approved.flavors,targetColors);
+}
+function blankFlavorValues(def){return {flavorId:def.flavorId,name:def.name,color:def.color,start:null,peak:null,end:null,intensity:null}}
+function flavorNameKey(name){return String(name??'').trim().toLowerCase()}
+function synchronizeFlavorRoster(project){
+ const lists=[project.targetFlavors,...project.versions.map(ver=>ver.flavors)],roster=[],maps=[];
+ for(const list of lists){const used=new Set(),map=new Map();for(const row of list){
+  if(!row||typeof row!=='object')continue;
+  let def=row.flavorId?roster.find(f=>f.flavorId===row.flavorId&&!used.has(f.flavorId)):null;
+  if(!def&&!row.flavorId)def=roster.find(f=>flavorNameKey(f.name)===flavorNameKey(row.name)&&!used.has(f.flavorId));
+  if(!def){const candidate=row.flavorId&&!roster.some(f=>f.flavorId===row.flavorId)?row.flavorId:uid();def={flavorId:candidate,name:String(row.name??''),color:normalizeColor(row.color)||chooseFlavorColor(roster)};roster.push(def)}
+  used.add(def.flavorId);map.set(def.flavorId,row);
+ }maps.push(map)}
+ const align=map=>roster.map(def=>({...blankFlavorValues(def),...(map.get(def.flavorId)||{}),...def}));
+ project.targetFlavors=align(maps[0]);project.targetFlavors.forEach(f=>delete f.inheritedFrom);
+ project.versions.forEach((ver,i)=>{ver.flavors=align(maps[i+1])});
+ // An approved recipe snapshot is deliberately not changed by later project flavor edits.
+}
+function recordVersion(project,name){const m=/^V(\d+)\.(\d+)$/i.exec(name);if(!m)return;const major=Number(m[1]),minor=Number(m[2]);if(!project.versionCounters||typeof project.versionCounters!=='object'||Array.isArray(project.versionCounters))project.versionCounters={};project.versionCounters[major]=Math.max(0,Number(project.versionCounters[major])||0,minor)}
+function migrate(x){
+ if(!x||!Array.isArray(x.projects))throw Error('Invalid project workspace');
+ x.projects.forEach(project=>{
+  if(!project||!Array.isArray(project.versions)||!project.versions.length)throw Error('Project has no versions');
+  project.id=project.id||uid();project.name=String(project.name||'Untitled drink');
+  for(let k of ['concept','inspiration','intended','identity','opening','middle','finish'])project[k]=String(project[k]??'');
+  project.targetFlavors=Array.isArray(project.targetFlavors)?project.targetFlavors:[];
+  if(project.targetEnabled===undefined)project.targetEnabled=project.targetFlavors.length>0||(project.target||[]).some(n=>n!=null&&n!==5);
+  project.target=scores(project.target);project.relations=Array.isArray(project.relations)?project.relations:[];
+  project.versions.forEach((v,i)=>{
+   const original={...v};Object.assign(v,version(),original);v.id=v.id||uid();v.name=String(v.name||'V0.'+(i+1));v.scores=scores(v.scores);
+   for(const k of ['ingredients','flavors'])if(!Array.isArray(v[k]))v[k]=[];
+   v.robust=Array.from({length:5},(_,j)=>score(v.robust?.[j]));v.checks=v.checks||{};
+   if(!v.parentId){let parent=project.versions.slice(0,i).find(u=>u.name===v.parent);v.parentId=parent?.id||(!v.parent&&i?project.versions[i-1].id:null);if(v.parentId&&!v.parent)v.parent=project.versions.find(u=>u.id===v.parentId)?.name||null;}
+  });
+  if(project.approved){project.approved.scores=scores(project.approved.scores);project.approved.id=project.versions.find(v=>v.name===project.approved.name)?.id||project.approved.id||uid();let found=project.versions.find(v=>v.id===project.approved.id);if(found&&/\.0$/.test(found.name))found.released=true;}
+  project.versions.forEach(v=>{if(/^V[1-9]\d*\.0$/i.test(v.name))v.released=true});
+  project.selected=Math.max(0,Math.min(project.versions.length-1,+project.selected||0));
+  if(!Array.isArray(project.compareIds)){let selected=project.versions[project.selected];project.compareIds=[selected.parentId,selected.id].filter(Boolean)}
+  project.compareTarget=project.compareTarget!==false;if(!project.targetEnabled&&!project.target.some(n=>n!=null)&&!project.targetFlavors.length)project.targetEnabled=true;initializeFlavorColors(project);synchronizeFlavorRoster(project);project.targetEnabled=true;project.versions.forEach(ver=>recordVersion(project,ver.name));
+ });
+ x.active=Number.isInteger(x.active)&&x.active>=0&&x.active<x.projects.length?x.active:-1;return x;
+}
+let db;try{const raw=localStorage.getItem(STORAGE);db=raw?migrate(JSON.parse(raw)):{projects:[],active:-1}}catch(e){db={projects:[],active:-1}}db.active=-1;
+let tab=0;
+const p=()=>db.projects[db.active],v=()=>p().versions[p().selected];
+function save(){const saved=cacheLocal();syncObserve();if(!saved&&(!sync.configured||!sync.ready||!sync.connected))syncStatus('Storage unavailable — export backup')}
+function setField(scope,key,val){const obj=scope==='p'?p():v();obj[key]=val;if(scope==='p'&&key==='name'){$('projectTitle').textContent=val||'Untitled drink';$('projects').options[db.active].textContent=val||'Untitled drink'}if(scope==='v'&&key==='label'){document.querySelectorAll('.node.selected,.mobile-node.selected').forEach(node=>{if(!v().released){const sub=node.querySelector('.node-label');if(sub)sub.textContent=val||'Prototype';node.title=val||v().name}})}save()}
+function field(scope,key,label,placeholder='',area=true){let obj=scope==='p'?p():v(),id='field-'+scope+'-'+key;return '<div class="field"><label for="'+id+'">'+esc(label)+'</label>'+(area?'<textarea id="'+id+'" placeholder="'+esc(placeholder)+'" oninput="setField(\''+scope+'\',\''+key+'\',this.value)">'+esc(obj[key])+'</textarea>':'<input id="'+id+'" placeholder="'+esc(placeholder)+'" value="'+esc(obj[key])+'" oninput="setField(\''+scope+'\',\''+key+'\',this.value)">')+'</div>'}
+function renderLanding(){
+ const grid=$('landingProjects');grid.innerHTML=db.projects.length?db.projects.map((project,i)=>'<button class="project-card" onclick="switchProject('+i+')" aria-label="Open '+esc(project.name||'Untitled drink')+'"><span class="project-card-main"><span class="project-card-name">'+esc(project.name||'Untitled drink')+'</span><span class="project-card-meta">'+project.versions.length+(project.versions.length===1?' iteration':' iterations')+(project.approved?'<span class="tag release">'+esc(project.approved.name)+' approved</span>':'')+'</span></span><span class="project-card-arrow" aria-hidden="true">→</span></button>').join(''):'<div class="landing-empty"><h2>No projects yet</h2><p class="muted">Create a drink project or restore a saved workspace.</p></div>';
+ $('landing').hidden=false;$('workspace').hidden=true;
+}
+function goHome(){db.active=-1;tab=0;render();window.scrollTo({top:0,behavior:'auto'})}
+function render(animate=false){
+ if(dragState)endPeakDrag({pointerId:dragState.id,skipDraw:true});
+ if(!p()){db.active=-1;$('app').innerHTML='';renderLanding();save();return}
+ $('landing').hidden=true;$('workspace').hidden=false;
+ const treePositions=historyScroll(),robustOpen=$('robustDetails')?.open;
+ $('projects').innerHTML=db.projects.map((o,i)=>'<option value="'+i+'" '+(i===db.active?'selected':'')+'>'+esc(o.name||'Untitled drink')+'</option>').join('');
+ $('nav').innerHTML=tabs.map((t,i)=>'<button class="'+(tab===i?'active':'')+'" onclick="go('+i+')" '+(tab===i?'aria-current="page"':'')+'><span>0'+(i+1)+'</span>'+esc(t)+'</button>').join('');
+ $('projectTitle').textContent=p().name||'Untitled drink';
+ $('versions').innerHTML=p().versions.map((o,i)=>'<option value="'+i+'" '+(i===p().selected?'selected':'')+'>'+esc(o.name+(o.released?' · Approved':''))+'</option>').join('');
+ $('app').innerHTML=[concept,formulation,sensory,targetSection,iteration,approval][tab]();
+ if(animate){$('app').classList.remove('enter');void $('app').offsetWidth;$('app').classList.add('enter')}
+ draw();save();
+ if(robustOpen&&$('robustDetails'))$('robustDetails').open=true;restoreHistoryScroll(treePositions,true);
+}
+function go(i){if(!p())return;tab=i;render(true);if(innerWidth<=780){$('sidebar').classList.remove('open');$('menubtn').setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:'smooth'})}}
+function toggleMenu(){let open=$('sidebar').classList.toggle('open');$('menubtn').setAttribute('aria-expanded',String(open))}
+function switchProject(i){const index=Number(i);if(!Number.isInteger(index)||!db.projects[index])return;db.active=index;tab=0;selectedTimelineFlavor=null;render(true);window.scrollTo({top:0,behavior:'auto'})}
+function selectVersion(i){if(!p()?.versions[i])return;p().selected=i;render(true)}
+function openProjects(createOnly=false){$('projectDialogTitle').textContent=createOnly?'New project':'Manage projects';$('projectList').hidden=!!createOnly;renderProjects();$('projectDialog').showModal();if(createOnly)$('newName').focus()}
+function closeProjects(){$('projectDialog').close()}
+function renderProjects(){$('projectList').innerHTML=db.projects.map((x,i)=>'<div class="projectrow"><span class="grow">'+esc(x.name||'Untitled drink')+(i===db.active?' <span class="tag">Active</span>':'')+'</span><button onclick="switchProject('+i+');closeProjects()">Open</button><button class="danger" onclick="removeProject('+i+')">Delete</button></div>').join('')}
+function removeProject(i){const project=db.projects[i];if(!project||!confirm('Delete '+project.name+' and all its iterations? Export a backup first if needed.'))return;const current=p()?.id;db.projects.splice(i,1);db.active=current?db.projects.findIndex(o=>o.id===current):-1;if(db.active<0)tab=0;render();renderProjects()}
+$('projectForm').addEventListener('submit',e=>{e.preventDefault();let n=$('newName').value.trim();if(!n)return;let x=blank();x.name=n;db.projects.push(x);$('newName').value='';switchProject(db.projects.length-1);closeProjects()});
+function nextName(release=false){let project=p();project.versions.forEach(ver=>recordVersion(project,ver.name));const counters=project.versionCounters||{0:1};let major=Math.max(0,...Object.keys(counters).map(k=>Number(k)).filter(Number.isFinite));return release?'V'+(major+1)+'.0':'V'+major+'.'+((Number(counters[major])||0)+1)}
+function inheritFlavors(parent){return copy(parent.flavors).map(f=>({...f,inheritedFrom:parent.name}))}
+function branch(){let parent=v(),x=copy(parent);Object.assign(x,{id:uid(),name:nextName(),parent:parent.name,parentId:parent.id,released:false,label:'',scores:blankScores(),flavors:inheritFlavors(parent),robust:[null,null,null,null,null],hypothesis:'',variable:'',observations:'',conclusion:'',checks:{}});recordVersion(p(),x.name);p().versions.push(x);p().selected=p().versions.length-1;p().compareIds=[...new Set([...p().compareIds,parent.id,x.id])];render(true)}
+function deletionBlock(project,target){if(project.versions.length<=1)return 'Keep at least one iteration in the project.';if(target.released||project.approved?.id===target.id||project.approved?.name===target.name)return 'Approved versions are retained.';if(project.versions.some(ver=>ver.parentId===target.id||(!ver.parentId&&ver.parent===target.name)))return 'Delete child iterations first to preserve branch history.';return ''}
+function deleteIteration(){const project=p(),target=v(),reason=deletionBlock(project,target);if(reason){alert(reason);return false}if(!confirm('Delete '+target.name+' and its formulation, tasting data and notes? This cannot be undone.'))return false;recordVersion(project,target.name);const idx=project.selected,parent=project.versions.find(ver=>ver.id===target.parentId);project.versions.splice(idx,1);project.compareIds=project.compareIds.filter(id=>id!==target.id);project.selected=parent?project.versions.indexOf(parent):Math.min(idx,project.versions.length-1);go(ITERATION_TAB);return true}
+function card(title,body,sub='',right=''){return '<section class="card"><div class="cardhead"><div><h2>'+esc(title)+'</h2>'+(sub?'<p class="muted">'+esc(sub)+'</p>':'')+'</div>'+right+'</div>'+body+'</section>'}
+function concept(){return card('Inspiration & direction','<div class="stack">'+field('p','name','Project name','Drink name',false)+field('p','inspiration','Inspiration','What sparked this drink?')+field('p','intended','Intended flavors','What would you like to bring out?')+field('p','concept','Story','What does it connect to or inspire?')+'</div><div class="actions"><button class="primary" onclick="go(1)">Continue to formulation →</button></div>')}
+function formulation(){
+ let rows=v().ingredients.map((a,i)=>'<tr><td class="wide" data-label="Ingredient"><input aria-label="Ingredient '+(i+1)+'" value="'+esc(a.name)+'" placeholder="Ingredient" oninput="ingredient('+i+',\'name\',this.value)"></td><td data-label="Grams"><input class="smallnum" type="number" min="0" step="0.1" inputmode="decimal" aria-label="Grams" value="'+esc(a.g??'')+'" oninput="ingredient('+i+',\'g\',this.value)"></td><td data-label="Role"><select aria-label="Role" onchange="ingredient('+i+',\'role\',this.value)">'+roles.map(r=>'<option '+(r===a.role?'selected':'')+'>'+r+'</option>').join('')+'</select></td><td class="wide" data-label="Contribution / notes"><input aria-label="Contribution" value="'+esc(a.note)+'" placeholder="Optional" oninput="ingredient('+i+',\'note\',this.value)"></td><td><button class="remove" onclick="v().ingredients.splice('+i+',1);render()" aria-label="Remove ingredient '+(i+1)+'">Remove</button></td></tr>').join('');
+ return card('Formulation','<div class="tablewrap"><table class="mobile-editor"><thead><tr><th>Ingredient</th><th>Grams</th><th>Role</th><th>Contribution / notes</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'+(rows?'':'<div class="empty">Add ingredients to build the prototype.</div>')+'<div class="row padtop"><button onclick="addIngredient()">+ Ingredient</button><span id="total" class="right"></span></div><div class="divider"></div><div class="stack">'+field('v','method','Preparation / extraction','Method, temperature, extraction and technique')+field('v','cost','Cost per serving (optional)','$ per serving',false)+'</div><div class="actions"><button class="primary" onclick="go(2)">Taste prototype →</button></div>','Build '+v().name)}
+function addIngredient(){v().ingredients.push({name:'',g:'',role:'Foundation',note:''});render()}
+function ingredient(i,k,val){v().ingredients[i][k]=k==='g'?(val===''?'':Math.max(0,+val||0)):val;save();draw()}
+function valueText(n){return n===null?'—':String(n)}
+function controls(t,indices){let a=t?p().target:v().scores;return '<div class="scoregrid">'+indices.map(i=>'<div class="scorerow"><label for="'+(t?'t':'a')+'-'+i+'">'+axes[i]+'</label><input id="'+(t?'t':'a')+'-'+i+'" aria-label="'+(t?'Target ':'Actual ')+axes[i]+'" type="range" min="0" max="10" step="1" value="'+(a[i]??5)+'" oninput="rate('+t+','+i+',this.value)" onchange="rate('+t+','+i+',this.value)"><div class="scoreval"><button id="'+(t?'tv':'av')+i+'" title="Set midpoint or clear score" onclick="toggleRate('+t+','+i+')">'+valueText(a[i])+'</button></div></div>').join('')+'</div>'}
+function rate(t,i,n){(t?p().target:v().scores)[i]=score(n);$( (t?'tv':'av')+i).textContent=valueText(score(n));save();draw()}
+function toggleRate(t,i){if((t?p().target:v().scores)[i]==null){rate(t,i,5);return}clearRate(t,i)}
+function clearRate(t,i){(t?p().target:v().scores)[i]=null;$((t?'tv':'av')+i).textContent='—';$((t?'t':'a')+'-'+i).value=5;save();draw()}
+function graphBoxes(withControls=false,targetControls=false){return '<div class="graphgrid"><div class="graphbox"><h3>Flavor profile</h3><small>Perceived intensity · 0–10</small><div id="radar"></div>'+ (withControls?controls(targetControls,flavorAxes):'')+'</div><div class="graphbox"><h3>Sensory profile</h3><small>Structure and overall flavor quality · 0–10</small><div id="structure"></div>'+ (withControls?controls(targetControls,structuralAxes):'')+'</div></div><div class="legend padtop" id="radarLegend"></div>'}
+function flavorFieldId(t,i,key){return 'flavor-'+(t?'target':'actual')+'-'+i+'-'+key}
+function markFlavorEdited(t,i,f){if(!t&&f.inheritedFrom){delete f.inheritedFrom;const note=$(flavorFieldId(t,i,'origin'));if(note)note.textContent=''}}
+function flavorEditor(t){let a=t?p().targetFlavors:v().flavors;return '<div class="tablewrap"><table class="mobile-editor flavor-editor"><thead><tr><th>Flavor</th><th>Onset (s)</th><th>Peak (s)</th><th>End (s)</th><th>Intensity</th><th>Color</th><th></th></tr></thead><tbody>'+a.map((f,i)=>'<tr>'+['name','start','peak','end','intensity'].map((k,j)=>'<td '+(j===0?'class="wide"':'')+' data-label="'+['Flavor','Onset (s)','Peak (s)','End (s)','Intensity'][j]+'"><input id="'+flavorFieldId(t,i,k)+'" '+(j?'type="number" inputmode="decimal" min="0" max="'+(j===4?10:60)+'" step="0.5" class="smallnum"':'')+' aria-label="'+['Flavor','Onset','Peak','End','Intensity'][j]+'" value="'+esc(f[k])+'" oninput="editFlavor('+t+','+i+',\''+k+'\',this.value)">'+(j===0&&!t?'<small class="inherited-label" id="'+flavorFieldId(t,i,'origin')+'">'+(f.inheritedFrom?'Inherited from '+esc(f.inheritedFrom):'')+'</small>':'')+'</td>').join('')+'<td data-label="Color"><input class="color-control" type="color" aria-label="Flavor line color" title="Choose line color" value="'+esc(normalizeColor(f.color)||palette[i%palette.length])+'" oninput="changeFlavorColor('+t+','+i+',this.value)" onchange="changeFlavorColor('+t+','+i+',this.value)"></td><td><button class="remove" onclick="deleteFlavor('+t+','+i+')" title="Remove this flavor from the project">Remove</button></td></tr>').join('')+'</tbody></table></div><div class="row padtop"><button onclick="addFlavor('+t+')">+ Flavor</button></div>'}
+function addFlavor(t){const project=p(),def={flavorId:uid(),name:'',color:chooseFlavorColor(project.targetFlavors)};project.targetFlavors.push(blankFlavorValues(def));project.versions.forEach(ver=>ver.flavors.push(blankFlavorValues(def)));selectedTimelineFlavor=def.flavorId;render()}
+function sharedFlavorRows(i){const def=p().targetFlavors[i];if(!def)return [];return [def,...p().versions.flatMap(ver=>ver.flavors.filter(f=>f.flavorId===def.flavorId))]}
+function changeFlavorColor(t,i,val){const color=normalizeColor(val);if(!color)return;const rows=sharedFlavorRows(i);rows.forEach(f=>f.color=color);save();draw()}
+function editFlavor(t,i,k,val){let f=(t?p().targetFlavors:v().flavors)[i];if(!f)return;
+ if(k==='name'){const old=f.name;sharedFlavorRows(i).forEach(row=>row.name=val);if(old&&!p().targetFlavors.some(row=>row.flavorId!==f.flavorId&&row.name===old))p().relations.forEach(r=>{if(r.from===old)r.from=val;if(r.to===old)r.to=val});}
+ else{const next=val===''?null:+val;if(f[k]!==next)markFlavorEdited(t,i,f);f[k]=next;}
+ save();draw()
+}
+function deleteFlavor(t,i){const project=p(),f=project.targetFlavors[i];if(!f)return;const name=f.name.trim()||'this unnamed flavor';if(!confirm('Remove '+name+' from the shared flavor list and every iteration? Its timeline values will be removed from the active charts.'))return;
+ if(!Array.isArray(project.removedFlavors))project.removedFlavors=[];
+ project.removedFlavors.push({removedAt:new Date().toISOString(),target:copy(f),measurements:project.versions.map(ver=>({versionId:ver.id,version:ver.name,flavor:copy(ver.flavors.find(row=>row.flavorId===f.flavorId)||blankFlavorValues(f))}))});
+ project.targetFlavors=project.targetFlavors.filter(row=>row.flavorId!==f.flavorId);
+ project.versions.forEach(ver=>{ver.flavors=ver.flavors.filter(row=>row.flavorId!==f.flavorId)});
+ if(f.name&&!project.targetFlavors.some(row=>row.name===f.name))project.relations=project.relations.filter(r=>r.from!==f.name&&r.to!==f.name);
+ if(selectedTimelineFlavor===f.flavorId)selectedTimelineFlavor=null;
+ render()
+}
+function timelineMarkup(t){return '<div class="timeline-instructions muted">Drag the onset and end along the baseline; drag the peak to change timing and intensity. Select a flavor in the legend when points overlap.</div><div id="timeline" class="chartscroll"></div><small id="timelineWarning"></small><div id="timelineLegend" class="legend"></div>'+flavorEditor(t)}
+function sensory(){
+ return card('Tasting & direction','<div class="fields2">'+field('v','observations','Actual tasting notes','What do you perceive?')+field('v','conclusion','Direction for the next iteration','What should change?')+'</div><div class="padtop">'+field('p','identity','Defining character (optional)','What makes the drink recognizable?',false)+'</div>'+([p().opening,p().middle,p().finish].some(Boolean)?'<details class="padtop"><summary>Earlier sensory notes</summary><div class="stack">'+field('p','opening','Opening')+field('p','middle','Development')+field('p','finish','Finish')+'</div></details>':''))
+ +card('Sensory assessment',graphBoxes(true),'Tap — to record 5; tap a recorded score to clear it. Flavor = overall flavor quality.')
+ +card('Flavor observation',timelineMarkup(false),'Dashed curves are shared targets. Flavor names and colors are shared; adjust the measurements after tasting.')
+ +'<div class="actions"><button class="primary" onclick="go(TARGET_TAB)">Target direction →</button></div>'
+}
+function targetSection(){
+ return card('Shared target profile',graphBoxes(true,true),'One target for the entire drink. Changes apply immediately to every iteration.')
+ +card('Shared target timeline',timelineMarkup(true),'The same flavor list as Sensory Lab, with independent target timing and intensity.')
+ +'<div class="actions"><button class="primary" onclick="go(ITERATION_TAB)">Review iterations →</button></div>'
+}
+function robustnessCard(){return card('Robustness & service','<details id="robustDetails"><summary>Optional validation</summary><small>Quality after serving (0–10)</small><div class="row padtop">'+v().robust.map((n,i)=>'<div style="flex:1;min-width:68px"><label>'+i*5+' min</label><input type="number" min="0" max="10" step="1" inputmode="decimal" value="'+esc(n??'')+'" oninput="robust('+i+',this.value)"></div>').join('')+'</div><div id="robust" class="chartscroll padtop"></div>'+field('v','service','Stability and service notes','Dilution, temperature, batch variation, assembly time and consistency')+'</details>')}
+function robust(i,val){v().robust[i]=score(val);save();draw()}
+function getColor(index){return palette[index%palette.length]}
+function getSeries(){let a=[];const targetOnly=tab===TARGET_TAB;if(targetOnly||(p().target.some(n=>n!=null)&&(tab!==ITERATION_TAB||p().compareTarget)))a.push({name:'Target',scores:p().target,color:'#92928d',target:true});if(targetOnly)return a;let selected=tab===ITERATION_TAB?p().versions.filter(x=>p().compareIds.includes(x.id)):[v()];selected.forEach(x=>a.push({name:x.name,scores:x.scores,color:getColor(p().versions.indexOf(x)),target:false}));return a}
+function legend(items){return items.map(s=>'<span><i class="swatch '+(s.target?'dashed':'')+'" style="background:'+s.color+';color:'+s.color+'"></i>'+esc(s.name)+'</span>').join('')}
+function radar(id,idx,series){if(!$(id))return;const W=340,H=250,cx=170,cy=124,R=83;let pt=(i,n)=>[cx+R*n/10*Math.sin(i*2*Math.PI/idx.length),cy-R*n/10*Math.cos(i*2*Math.PI/idx.length)];let pol=(arr)=>arr.map((n,i)=>pt(i,n).map(x=>x.toFixed(1)).join(',')).join(' ');let svg=[2,4,6,8,10].map(n=>'<polygon points="'+pol(idx.map(()=>n))+'" fill="none" stroke="#dfdfda"/>').join('');
+ idx.forEach((a,i)=>{let [x,y]=pt(i,10),[lx,ly]=pt(i,12.6);svg+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="#dfdfda"/><text x="'+lx+'" y="'+(ly+4)+'" fill="#555" text-anchor="middle" font-size="11">'+axes[a]+'</text>'});
+ series.forEach(s=>{let vals=idx.map(i=>s.scores[i]);if(vals.every(n=>n!=null))svg+='<polygon points="'+pol(vals)+'" fill="'+s.color+'" fill-opacity=".10" stroke="'+s.color+'" stroke-width="2" '+(s.target?'stroke-dasharray="5 4"':'')+'/>';else for(let i=0;i<vals.length;i++){let n=(i+1)%vals.length;if(vals[i]!=null&&vals[n]!=null){let [x,y]=pt(i,vals[i]),[xx,yy]=pt(n,vals[n]);svg+='<line x1="'+x+'" y1="'+y+'" x2="'+xx+'" y2="'+yy+'" stroke="'+s.color+'" stroke-width="2" '+(s.target?'stroke-dasharray="5 4"':'')+'/>'}}vals.forEach((n,i)=>{if(n!=null){let [x,y]=pt(i,n);svg+='<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+s.color+'"/>'}})});
+ $(''+id).innerHTML='<svg class="radar" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(id==='radar'?'Flavor intensity radar':'Sensory structure radar')+'">'+svg+'</svg>'}
+let selectedTimelineFlavor=null,dragState=null;
+function chooseTimelineFlavor(t,i){const f=activePeak(t,i);if(!f)return;selectedTimelineFlavor=f.flavorId;drawTimeline()}
+// The peak is the mean. Each independently timed half spans three standard deviations.
+// Subtract the 3-sigma tail and renormalize so the plotted endpoints remain exactly zero.
+function gaussianHalf(distance,span){if(span<=0)return distance===0?1:0;const z=3*Math.abs(distance)/span,tail=Math.exp(-4.5);return Math.max(0,(Math.exp(-0.5*z*z)-tail)/(1-tail))}
+function gaussianFlavorPath(f,x,y){
+ const a=+f.start,m=+f.peak,b=+f.end,amplitude=+f.intensity,point=(t,intensity)=>x(t).toFixed(3)+' '+y(intensity).toFixed(3);
+ let path='M '+point(a,0);
+ const build=(from,to,span)=>{if(span<=0){path+=' L '+point(to,to===m?amplitude:0);return}const pixels=Math.abs(x(to)-x(from)),count=Math.max(20,Math.min(100,Math.ceil(pixels/3)));for(let i=1;i<=count;i++){const t=from+(to-from)*i/count;path+=' L '+point(t,amplitude*gaussianHalf(Math.abs(t-m),span))}};
+ build(a,m,m-a);
+ if(b===m)path+=' L '+point(b,0);else build(m,b,b-m);
+ return path;
+}
+function drawTimeline(){
+ const holder=$('timeline');if(!holder)return;const targetOnly=tab===TARGET_TAB;
+ const actual=targetOnly?[]:v().flavors.map((f,i)=>({...f,index:i,target:false})),target=p().targetFlavors.map((f,i)=>({...f,index:i,target:true})),all=[...target,...actual];
+ const complete=f=>String(f.name??'').trim()!==''&&[f.start,f.peak,f.end,f.intensity].every(n=>n!=null&&n!==''&&Number.isFinite(+n));
+ const valid=f=>complete(f)&&f.start>=0&&f.start<=f.peak&&f.peak<=f.end&&f.end<=60&&f.intensity>=0&&f.intensity<=10;
+ const fs=all.filter(valid);
+ $('timelineWarning').textContent=all.some(f=>complete(f)&&!valid(f))?'Check timing: onset ≤ peak ≤ end (0–60s), intensity 0–10. Invalid observations are omitted.':'';
+ if(!fs.length){holder.innerHTML='<div class="empty">Enter a flavor and its timing and intensity to display a curve.</div>';$('timelineLegend').innerHTML='';return}
+ let end=Math.max(12,2*Math.ceil(Math.max(0,...fs.map(f=>+f.end))/2));if(dragState&&dragState.holder===holder)end=Math.max(end,dragState.axisEnd);
+ let width=dragState&&dragState.holder===holder?56+dragState.pixelsPerSecond*end:Math.max(420,end/2*42+68,Math.min(1100,holder.clientWidth||420));
+ let height=214,x=t=>36+(width-56)*t/end,y=n=>174-n*14,svg='';
+ for(let n=0;n<=10;n+=2)svg+='<line x1="36" x2="'+(width-20)+'" y1="'+y(n)+'" y2="'+y(n)+'" stroke="#e9e9e5"/><text x="27" y="'+(y(n)+4)+'" text-anchor="end" font-size="10" fill="#777">'+n+'</text>';
+ for(let t=0;t<=end;t+=2)svg+='<line x1="'+x(t)+'" x2="'+x(t)+'" y1="34" y2="174" stroke="#efefed"/><text x="'+x(t)+'" y="193" text-anchor="middle" font-size="10" fill="#777">'+t.toFixed(1)+'s</text>';
+ const colorOf=f=>normalizeColor(f.color)||getColor(f.index);
+ fs.forEach(f=>{let color=colorOf(f),b=x(f.peak),yp=y(f.intensity);svg+='<path d="'+gaussianFlavorPath(f,x,y)+'" stroke="'+color+'" fill="none" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" '+(f.target?'stroke-dasharray="5 4"':'')+'/>';if(f.target!==targetOnly)svg+='<circle cx="'+b+'" cy="'+yp+'" r="3" fill="'+color+'"/>'});
+ const editable=fs.filter(f=>f.target===targetOnly);if(!editable.some(f=>f.flavorId===selectedTimelineFlavor))selectedTimelineFlavor=editable[0]?.flavorId||null;
+ // Draw a selected flavor's handles last so overlapping endpoints can be individually selected.
+ editable.sort((a,b)=>Number(a.flavorId===selectedTimelineFlavor)-Number(b.flavorId===selectedTimelineFlavor));
+ for(const f of editable){
+  const color=colorOf(f),active=f.flavorId===selectedTimelineFlavor;
+  for(const kind of ['start','end','peak']){
+   const cx=x(f[kind]),cy=kind==='peak'?y(f.intensity):y(0),id='handle-'+(f.target?'target':'actual')+'-'+f.index+'-'+kind;
+   const label=esc(f.name+' '+(kind==='start'?'onset':kind)+': '+f[kind]+' seconds'+(kind==='peak'?', intensity '+f.intensity:'')+'. Arrow keys adjust.');
+   const marker=kind==='peak'?'<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="'+color+'" stroke="white" stroke-width="1.5" pointer-events="none"/>':kind==='start'?'<rect x="'+(cx-4)+'" y="'+(cy-4)+'" width="8" height="8" rx="1" fill="'+color+'" stroke="white" stroke-width="1" pointer-events="none"/>':'<rect x="'+(cx-4)+'" y="'+(cy-4)+'" width="8" height="8" rx="1" fill="white" stroke="'+color+'" stroke-width="2" pointer-events="none"/>';
+   svg+=marker+'<circle id="'+id+'" class="peak-handle '+(kind==='peak'?'':'endpoint-handle')+'" data-handle="'+kind+'" data-peak-index="'+f.index+'" data-target="'+(f.target?'1':'0')+'" cx="'+cx+'" cy="'+cy+'" r="'+(kind==='peak'?14:12)+'" stroke="'+color+'" stroke-opacity="'+(active?.35:.12)+'" fill="transparent" tabindex="0" role="button" aria-label="'+label+'"><title>'+label+'</title></circle>';
+  }
+ }
+ holder.innerHTML='<svg class="timeline" style="width:'+width+'px;min-width:'+width+'px" viewBox="0 0 '+width+' '+height+'" data-time-max="'+end+'" role="group" aria-label="Gaussian-shaped flavor intensity envelope over time. Onset, peak and end are draggable.">'+svg+'</svg>';
+ $('timelineLegend').innerHTML=fs.map(f=>{let swatch='<i class="swatch '+(f.target?'dashed':'')+'" style="background:'+colorOf(f)+';color:'+colorOf(f)+'"></i>',label=esc(f.name+(f.target?' · Target':''));return f.target===targetOnly?'<button class="timeline-chip '+(f.flavorId===selectedTimelineFlavor?'selected':'')+'" aria-pressed="'+(f.flavorId===selectedTimelineFlavor)+'" onclick="chooseTimelineFlavor('+f.target+','+f.index+')">'+swatch+label+'</button>':'<span>'+swatch+label+'</span>'}).join('');
+}
+function activePeak(t,i){if((t&&tab!==TARGET_TAB)||(!t&&tab!==2))return null;return (t?p().targetFlavors:v().flavors)[i]||null}
+function clamp(n,min,max){return Math.min(max,Math.max(min,n))}
+function snappedHandle(f,kind,seconds,intensity){
+ const t=Math.round(seconds*2)/2;
+ if(kind==='start')return {start:clamp(t,0,+f.peak)};
+ if(kind==='end')return {end:clamp(t,+f.peak,60)};
+ return {peak:clamp(t,+f.start,+f.end),intensity:clamp(Math.round(intensity*2)/2,0,10)}
+}
+function applyHandle(t,i,kind,seconds,intensity){const f=activePeak(t,i);if(!f||!['start','peak','end'].includes(kind)||!Number.isFinite(seconds)||(kind==='peak'&&!Number.isFinite(intensity)))return false;
+ const next=snappedHandle(f,kind,seconds,intensity),keys=Object.keys(next);if(keys.every(k=>f[k]===next[k]))return false;
+ for(const k of keys){f[k]=next[k];const input=$(flavorFieldId(t,i,k));if(input)input.value=String(next[k])}
+ markFlavorEdited(t,i,f);selectedTimelineFlavor=f.flavorId;save();drawTimeline();return true
+}
+function applyPeak(t,i,seconds,intensity){return applyHandle(t,i,'peak',seconds,intensity)}
+function peakFromPoint(svg,clientX,clientY){let pt;if(svg.createSVGPoint&&svg.getScreenCTM){const matrix=svg.getScreenCTM();if(matrix){pt=svg.createSVGPoint();pt.x=clientX;pt.y=clientY;pt=pt.matrixTransform(matrix.inverse())}}if(!pt){const r=svg.getBoundingClientRect(),box=svg.viewBox.baseVal;pt={x:(clientX-r.left)*box.width/r.width,y:(clientY-r.top)*box.height/r.height}}const w=svg.viewBox.baseVal.width,max=+svg.dataset.timeMax;return {seconds:(pt.x-36)*max/(w-56),intensity:(174-pt.y)/14}}
+function beginPeakDrag(e){const handle=e.target.closest?.('.peak-handle');if(!handle||dragState||(e.pointerType==='mouse'&&e.button!==0))return;
+ const t=handle.dataset.target==='1',i=+handle.dataset.peakIndex,kind=handle.dataset.handle||'peak',f=activePeak(t,i),holder=$('timeline');if(!f||!holder)return;
+ const svg=holder.querySelector('svg');if(!svg)return;e.preventDefault();const point=peakFromPoint(svg,e.clientX,e.clientY),axisEnd=+svg.dataset.timeMax;
+ dragState={id:e.pointerId,t,i,kind,holder,versionId:v().id,projectId:p().id,axisEnd,pixelsPerSecond:(svg.viewBox.baseVal.width-56)/axisEnd,offsetTime:f[kind]-point.seconds,offsetIntensity:f.intensity-point.intensity};
+ selectedTimelineFlavor=f.flavorId;holder.classList.add('dragging');try{holder.setPointerCapture(e.pointerId)}catch(_){}
+}
+function movePeakDrag(e){const d=dragState;if(!d||e.pointerId!==d.id)return;if(d.projectId!==p().id||d.versionId!==v().id||d.holder!==$('timeline')){endPeakDrag(e);return}e.preventDefault();const svg=d.holder.querySelector('svg');if(!svg)return;const pt=peakFromPoint(svg,e.clientX,e.clientY);applyHandle(d.t,d.i,d.kind,pt.seconds+d.offsetTime,pt.intensity+d.offsetIntensity)}
+function endPeakDrag(e){const d=dragState;if(!d||e.pointerId!==d.id)return;dragState=null;d.holder.classList.remove('dragging');try{if(d.holder.hasPointerCapture(e.pointerId))d.holder.releasePointerCapture(e.pointerId)}catch(_){}if(!e.skipDraw&&p()&&d.holder===$('timeline'))drawTimeline()}
+function keyboardPeak(e){const handle=e.target.closest?.('.peak-handle');if(!handle||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;const t=handle.dataset.target==='1',i=+handle.dataset.peakIndex,kind=handle.dataset.handle||'peak',f=activePeak(t,i);if(!f||kind!=='peak'&&['ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const id=handle.id,dx=e.key==='ArrowLeft'?-.5:e.key==='ArrowRight'?.5:0,dy=e.key==='ArrowDown'?-.5:e.key==='ArrowUp'?.5:0;if(applyHandle(t,i,kind,+f[kind]+dx,+f.intensity+dy))$(id)?.focus({preventScroll:true})}
+document.addEventListener('pointerdown',beginPeakDrag);
+document.addEventListener('pointermove',movePeakDrag,{passive:false});
+document.addEventListener('pointerup',endPeakDrag);
+document.addEventListener('pointercancel',endPeakDrag);
+document.addEventListener('lostpointercapture',endPeakDrag);
+document.addEventListener('keydown',keyboardPeak);
+function drawRobust(){if(!$('robust'))return;let W=400,H=150,x=i=>30+i*88,y=n=>117-n*9;let svg='';for(let n=0;n<=10;n+=2)svg+='<line x1="30" x2="382" y1="'+y(n)+'" y2="'+y(n)+'" stroke="#e5e5e1"/><text x="21" y="'+(y(n)+3)+'" font-size="10" text-anchor="end" fill="#777">'+n+'</text>';v().robust.forEach((n,i)=>{svg+='<text x="'+x(i)+'" y="137" text-anchor="middle" font-size="10" fill="#777">'+i*5+'m</text>';if(n!=null){svg+='<circle cx="'+x(i)+'" cy="'+y(n)+'" r="3.5" fill="#65937e"/>';if(i&&v().robust[i-1]!=null)svg+='<line x1="'+x(i-1)+'" y1="'+y(v().robust[i-1])+'" x2="'+x(i)+'" y2="'+y(n)+'" stroke="#65937e" stroke-width="2"/>'}});$('robust').innerHTML='<svg class="timeline" style="min-width:300px;max-width:480px" viewBox="0 0 '+W+' '+H+'">'+svg+'</svg>'}
+function treeLayout(versions){
+ const nodes=versions.map((z,i)=>({id:z.id,i,z,parent:null,children:[],depth:0,lane:0}));
+ const byId=new Map(nodes.map(n=>[n.id,n]));
+ nodes.forEach(n=>{const par=byId.get(n.z.parentId);if(par&&par.i<n.i){n.parent=par;par.children.push(n);n.depth=par.depth+1}});
+ let lane=0;
+ function place(n){if(!n.children.length){n.lane=lane++;return n.lane}n.children.forEach(place);n.lane=(n.children[0].lane+n.children[n.children.length-1].lane)/2;return n.lane}
+ nodes.filter(n=>!n.parent).forEach(place);
+ const W=Math.max(260,36+(Math.max(...nodes.map(n=>n.depth))+1)*166),H=Math.max(124,32+Math.max(lane,1)*86);
+ nodes.forEach(n=>{n.x=18+n.depth*166;n.y=16+n.lane*86});
+ return {nodes,W,H};
+}
+function treeHTML(){
+ const {nodes,W,H}=treeLayout(p().versions);
+ let lines=nodes.filter(n=>n.parent).map(n=>{let a=n.parent,b=n,live=b.i===p().selected||a.i===p().selected,col=live?'#50504d':'#b6b6b0';let mid=a.x+138;return '<path d="M '+(a.x+110)+' '+(a.y+27)+' H '+mid+' V '+(b.y+27)+' H '+b.x+'" stroke="'+col+'" stroke-width="'+(live?2:1.5)+'" fill="none" stroke-linejoin="round"/><circle cx="'+mid+'" cy="'+(a.y+27)+'" r="2.2" fill="'+col+'"/>'}).join('');
+ const classes=n=>(n.i===p().selected?'selected ':'')+(n.z.released?'released ':'')+(p().compareIds.includes(n.id)?'compared':'');
+ const props=n=>' onclick="selectVersion('+n.i+')" aria-label="Select '+esc(n.z.name)+'" aria-pressed="'+(n.i===p().selected)+'" title="'+esc(n.z.label||n.z.variable||n.z.name)+'"';
+ let buttons=nodes.map(n=>'<button class="node '+classes(n)+'" style="left:'+n.x+'px;top:'+n.y+'px;--node-color:'+getColor(n.i)+'"'+props(n)+'><strong>'+esc(n.z.name)+'</strong><small class="node-label">'+esc(n.z.released?'Approved':(n.z.label||'Prototype'))+'</small></button>').join('');
+ function mobileRows(n){const indent=14*Math.min(n.depth,3);return '<div class="mobile-tree-row" style="--depth:'+indent+'px"><span class="branch-mark '+(n.parent?'child':'')+'" aria-hidden="true"></span><button class="mobile-node '+classes(n)+'" style="--node-color:'+getColor(n.i)+'"'+props(n)+'><span class="mobile-node-main"><strong>'+esc(n.z.name)+'</strong><small class="node-label">'+esc(n.z.released?'Approved':(n.z.label||'Prototype'))+'</small></span><span class="mobile-node-parent">'+(n.parent?'From '+esc(n.parent.z.name):'Root')+'</span></button></div>'+n.children.map(mobileRows).join('')}
+ let mobile=nodes.filter(n=>!n.parent).map(mobileRows).join('');
+ return '<div class="tree-scroll desktop-tree" id="treeScroll"><div class="tree" style="width:'+W+'px;height:'+H+'px"><svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+lines+'</svg>'+buttons+'</div></div><div class="mobile-tree" id="mobileTreeScroll">'+mobile+'</div>';
+}
+function historyScroll(){return ['treeScroll','mobileTreeScroll'].map(id=>{const el=$(id);return {id,left:el?.scrollLeft||0,top:el?.scrollTop||0}})}
+function restoreHistoryScroll(positions,follow=false){for(const pos of positions){const sc=$(pos.id);if(!sc||!sc.clientWidth)continue;sc.scrollLeft=pos.left;sc.scrollTop=pos.top;if(!follow)continue;const node=sc.querySelector('.selected');if(!node)continue;const sr=sc.getBoundingClientRect(),nr=node.getBoundingClientRect();if(nr.right>sr.right)sc.scrollLeft+=nr.right-sr.right+12;else if(nr.left<sr.left)sc.scrollLeft+=nr.left-sr.left-12;if(nr.bottom>sr.bottom)sc.scrollTop+=nr.bottom-sr.bottom+8;else if(nr.top<sr.top)sc.scrollTop+=nr.top-sr.top-8}}
+function comparisonPicker(){return '<div class="comparelist">'+p().versions.map((o,i)=>'<label class="checkpill"><input type="checkbox" data-version="'+i+'" '+(p().compareIds.includes(o.id)?'checked':'')+' onchange="compareVersion('+i+',this.checked)"><i class="swatch" style="background:'+getColor(i)+'"></i>'+esc(o.name)+'</label>').join('')+(p().target.some(n=>n!=null)?'<label class="checkpill"><input type="checkbox" '+(p().compareTarget?'checked':'')+' onchange="p().compareTarget=this.checked;save();draw()">Target</label>':'')+'</div>'}
+function compareVersion(i,checked){let id=p().versions[i].id;p().compareIds=checked?[...new Set([...p().compareIds,id])]:p().compareIds.filter(x=>x!==id);save();refreshComparison()}
+function chooseComparison(mode){p().compareIds=mode==='all'?p().versions.map(z=>z.id):mode==='none'?[]:[v().parentId,v().id].filter(Boolean);save();refreshComparison()}
+function refreshComparison(){if($('comparePicker'))$('comparePicker').innerHTML=comparisonPicker();if($('treeHolder')){let positions=historyScroll();$('treeHolder').innerHTML=treeHTML();restoreHistoryScroll(positions)}draw()}
+function iteration(){
+ const reason=deletionBlock(p(),v());return card('Iteration history','<div id="treeHolder">'+treeHTML()+'</div>',reason?'Select a version to work from. '+reason:'Select a version to work from.','<button class="danger" onclick="deleteIteration()" '+(reason?'disabled title="'+esc(reason)+'"':'')+'>Delete '+esc(v().name)+'</button>')
+ +card('Compare iterations','<div class="row spread" style="margin-bottom:10px"><small>Select the versions to overlay.</small><div class="row"><button class="quiet" onclick="chooseComparison(\'pair\')">Parent + current</button><button class="quiet" onclick="chooseComparison(\'all\')">All</button><button class="quiet" onclick="chooseComparison(\'none\')">Clear</button></div></div><div id="comparePicker">'+comparisonPicker()+'</div><div class="padtop">'+graphBoxes(false)+'</div><details class="padtop"><summary>Score breakdown</summary><div class="scrolltable" id="comparisonTable"></div></details>')
+ +card('Experiment notes','<div class="stack">'+field('v','label','Iteration label (optional)','e.g. Acidity adjustment',false)+'<div class="fields2">'+field('v','hypothesis','Hypothesis','What do you expect?')+field('v','variable','Changed variable','What changed from the parent?')+field('v','observations','Tasting observations','What happened?')+field('v','conclusion','Conclusion / next action','What should happen next?')+'</div></div><div class="actions"><button class="primary" onclick="go(APPROVAL_TAB)">Review for approval →</button></div>')
+}
+function approval(){let a=p().approved,selected=v();return robustnessCard()+card('Production recipe','<div class="stack">'+field('v','sop','Batch preparation and serving SOP','Final batch recipe, assembly and garnish')+'<div class="readiness">Approval creates '+esc(nextName(true))+' as a separate release. The selected prototype and its history remain intact.</div><div class="actions"><button class="primary" onclick="approve()" '+(selected.released?'disabled':'')+'>Approve '+esc(selected.name)+' as '+esc(nextName(true))+'</button></div></div>')+card('Latest approved recipe',a?'<div class="row"><h3>'+esc(a.name)+'</h3><span class="tag release">Approved</span></div><table class="padtop"><thead><tr><th>Ingredient</th><th>Grams</th></tr></thead><tbody>'+a.ingredients.map(i=>'<tr><td>'+esc(i.name)+'</td><td>'+esc(i.g??'')+'</td></tr>').join('')+'</tbody></table><div class="stack padtop"><p style="white-space:pre-wrap">'+esc(a.method)+'</p><p style="white-space:pre-wrap">'+esc(a.sop)+'</p>'+(a.cost?'<small>Cost: '+esc(a.cost)+'</small>':'')+'</div>':'<div class="empty">No approved release yet.</div>')}
+function approve(){if(v().released)return;let name=nextName(true);if(!confirm('Approve '+v().name+' as '+name+'?'))return;let x=copy(v());x.parent=v().name;x.parentId=v().id;x.id=uid();x.name=name;x.released=true;p().approved=copy(x);recordVersion(p(),x.name);p().versions.push(x);p().selected=p().versions.length-1;p().compareIds=[...new Set([...p().compareIds,x.id])];render(true)}
+function draw(){
+ if($('total'))$('total').textContent='Total '+v().ingredients.reduce((sum,a)=>sum+(+a.g||0),0).toFixed(1)+' g';
+ let series=getSeries();radar('radar',flavorAxes,series);radar('structure',structuralAxes,series);if($('radarLegend'))$('radarLegend').innerHTML=series.length?legend(series):'<span>Select versions to compare</span>';
+ if($('comparisonTable'))$('comparisonTable').innerHTML='<table><thead><tr><th>Version</th>'+axes.map(a=>'<th>'+a+'</th>').join('')+'</tr></thead><tbody>'+series.map(s=>'<tr><td>'+esc(s.name)+'</td>'+s.scores.map(n=>'<td>'+valueText(n)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ drawTimeline();drawRobust();
+}
+function backup(){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=url;a.download='yihui-rd-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function restore(e){try{const f=e.target.files[0];if(!f)return;let x=migrate(JSON.parse(await f.text()));if(confirm('Replace this workspace with the backup?')){db=x;db.active=-1;tab=0;render(true)}}catch(err){alert('Could not restore: '+err.message)}finally{e.target.value=''}}
+/* Firebase sync: no sign-in screen, device approval through RTDB rules. */
+const FIREBASE_CONFIG=window.YIHUI_RND_FIREBASE_CONFIG||null;
+const SYNC_KEY=STORAGE+'-sync';
+const EMPTY_PAYLOAD=JSON.stringify({projects:[]});
+const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
+function workspacePayload(){
+ return JSON.stringify(canonical({projects:db.projects.map(project=>{
+  const shared=copy(project);delete shared.selected;delete shared.compareIds;delete shared.compareTarget;return shared;
+ })}));
+}
+const sync={configured:!!(FIREBASE_CONFIG?.apiKey&&FIREBASE_CONFIG?.databaseURL),phase:'Starting local workspace',uid:null,connected:false,ready:false,applying:false,sending:null,remote:null,base:null,conflict:null,timer:null,unsub:null,connectionUnsub:null,api:null,ref:null,error:null,generation:0};
+try{const m=JSON.parse(localStorage.getItem(SYNC_KEY)||'null');if(m?.databaseURL===FIREBASE_CONFIG?.databaseURL&&typeof m.payload==='string'&&Number.isInteger(m.revision))sync.base=m}catch(_){}
+function syncStatus(text){sync.phase=text;for(const id of ['status','landingStatus']){const el=$(id);if(el)el.textContent=text}if($('syncDialog')?.open)drawSyncDetails()}
+function cacheLocal(){try{localStorage.setItem(STORAGE,JSON.stringify(db));return true}catch(_){return false}}
+function setBase(revision,payload){sync.base={databaseURL:FIREBASE_CONFIG.databaseURL,revision,payload};try{localStorage.setItem(SYNC_KEY,JSON.stringify(sync.base))}catch(_){}}
+function readRemote(raw){
+ if(raw===null)return {revision:0,payload:EMPTY_PAYLOAD};
+ if(!raw||!Number.isInteger(raw.revision)||raw.revision<1||typeof raw.payload!=='string')throw Error('Unknown cloud data format; no data was changed.');
+ const parsed=JSON.parse(raw.payload);
+ if(!parsed||!Array.isArray(parsed.projects))throw Error('Invalid cloud workspace; no data was changed.');
+ return {revision:raw.revision,payload:raw.payload};
+}
+function applyRemote(remote){
+ const old=copy(db),active=old.projects[old.active],views=new Map(old.projects.map(p=>[p.id,{selectedId:p.versions[p.selected]?.id,compareIds:p.compareIds,compareTarget:p.compareTarget}]));
+ const incoming=migrate(JSON.parse(remote.payload));
+ for(const project of incoming.projects){const view=views.get(project.id);if(!view)continue;const found=project.versions.findIndex(v=>v.id===view.selectedId);if(found>=0)project.selected=found;project.compareIds=(view.compareIds||[]).filter(id=>project.versions.some(v=>v.id===id));project.compareTarget=view.compareTarget!==false}
+ incoming.active=active?incoming.projects.findIndex(p=>p.id===active.id):-1;
+ sync.applying=true;
+ try{db=incoming;if(db.active<0)tab=0;selectedTimelineFlavor=null;setBase(remote.revision,workspacePayload());render();cacheLocal()}
+ finally{sync.applying=false}
+}
+function syncObserve(){
+ if(sync.applying)return;
+ if(!sync.configured){syncStatus('Saved locally · Firebase setup required');return}
+ if(sync.conflict){syncStatus('Sync paused · Resolve conflict');return}
+ if(!sync.ready){if(sync.uid&&sync.error)syncStatus('Saved locally · Device approval required');return}
+ if(workspacePayload()===sync.base?.payload){syncStatus(sync.connected?'Synced':'Offline · Saved locally');return}
+ syncStatus(sync.connected?'Saving changes…':'Offline · Changes saved locally');
+ if(sync.connected&&!sync.sending){clearTimeout(sync.timer);sync.timer=setTimeout(pushWorkspace,650)}
+}
+function conflictWith(remote){
+ clearTimeout(sync.timer);sync.conflict=remote;syncStatus('Sync paused · Resolve conflict');
+}
+function handleRemote(remote){
+ sync.remote=remote;sync.ready=true;sync.error=null;
+ const local=workspacePayload();
+ if(sync.sending&&remote.revision===sync.sending.expected+1&&remote.payload===sync.sending.payload){setBase(remote.revision,remote.payload);return}
+ if(sync.conflict){if(local===remote.payload){sync.conflict=null;setBase(remote.revision,local);syncObserve()}else conflictWith(remote);return}
+ if(!sync.base){
+  if(local===remote.payload){setBase(remote.revision,local)}
+  else if(remote.revision===0){setBase(0,EMPTY_PAYLOAD)}
+  else if(local===EMPTY_PAYLOAD){applyRemote(remote)}
+  else {conflictWith(remote);return}
+ }else if(remote.revision===sync.base.revision){
+  // No new remote revision. Any pending local edits can be sent safely.
+ }else if(local===remote.payload){setBase(remote.revision,local)}
+ else if(local===sync.base.payload){applyRemote(remote)}
+ else {conflictWith(remote);return}
+ syncObserve()
+}
+async function pushWorkspace(){
+ if(!sync.connected||!sync.ready||sync.sending||sync.conflict||!sync.base)return;
+ const payload=workspacePayload(),expected=sync.base.revision;
+ if(payload===sync.base.payload){syncObserve();return}
+ sync.sending={payload,expected};syncStatus('Saving changes…');
+ try{
+  const result=await sync.api.runTransaction(sync.ref,current=>{
+   let rev;try{rev=readRemote(current).revision}catch(_){return}
+   if(rev!==expected)return;
+   return {revision:expected+1,payload,updatedBy:sync.uid,updatedAt:sync.api.serverTimestamp()}
+  },{applyLocally:false});
+  const sent=sync.sending;sync.sending=null;
+  if(result.committed){setBase(expected+1,payload);sync.remote=readRemote(result.snapshot.val());if(sync.conflict?.revision===expected+1&&sync.conflict.payload===payload)sync.conflict=null;syncObserve()}
+  else{handleRemote(readRemote(result.snapshot.val()))}
+ }catch(e){
+  sync.sending=null;sync.error=e;sync.ready=false;syncStatus('Saved locally · Sync unavailable');
+ }
+}
+async function startSync(){
+ if(!sync.configured){syncStatus('Saved locally · Firebase setup required');return}
+ const generation=++sync.generation;sync.ready=false;sync.error=null;clearTimeout(sync.timer);
+ syncStatus('Connecting to Firebase…');
+ try{
+  if(!sync.api){
+   const [appSdk,authSdk,dbSdk]=await Promise.all([
+    import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
+    import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'),
+    import('https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js')
+   ]);
+   const app=appSdk.initializeApp(FIREBASE_CONFIG,'yihui-rnd');
+   sync.api={...dbSdk,...authSdk,auth:authSdk.getAuth(app),database:dbSdk.getDatabase(app)}
+  }
+  const api=sync.api;
+  await api.auth.authStateReady();
+  const user=api.auth.currentUser||(await api.signInAnonymously(api.auth)).user;
+  if(generation!==sync.generation)return;
+  sync.uid=user.uid;sync.ref=api.ref(api.database,'rnd/workspace');
+  sync.unsub?.();sync.connectionUnsub?.();
+  sync.connectionUnsub=api.onValue(api.ref(api.database,'.info/connected'),snapshot=>{
+   if(generation!==sync.generation)return;
+   sync.connected=snapshot.val()===true;
+   if(sync.ready)syncObserve();
+  });
+  sync.unsub=api.onValue(sync.ref,snapshot=>{
+   if(generation!==sync.generation)return;
+   try{handleRemote(readRemote(snapshot.val()))}catch(e){sync.error=e;sync.ready=false;syncStatus('Saved locally · Cloud data needs attention')}
+  },error=>{
+   if(generation!==sync.generation)return;
+   sync.error=error;sync.ready=false;syncStatus('Saved locally · Device approval required')
+  });
+ }catch(e){if(generation===sync.generation){sync.error=e;sync.ready=false;syncStatus('Saved locally · Sync unavailable')}}
+}
+function openSyncDetails(){drawSyncDetails();$('syncDialog').showModal()}
+function drawSyncDetails(){
+ $('syncPhase').textContent=sync.phase;
+ $('syncSetup').hidden=sync.configured;
+ $('syncDevice').hidden=!sync.uid;
+ $('syncDeviceId').value=sync.uid||'';
+ $('syncRetry').hidden=!sync.configured;
+ $('syncConflict').hidden=!sync.conflict;
+ const msg=$('syncError');msg.hidden=!sync.error;msg.textContent=sync.error?String(sync.error.message||sync.error):'';
+}
+async function copyDeviceId(){if(!sync.uid)return;try{await navigator.clipboard.writeText(sync.uid);$('copyDevice').textContent='Copied'}catch(_){$('syncDeviceId').select();$('copyDevice').textContent='Select & copy'}}
+function useCloudCopy(){if(!sync.conflict||!confirm('Replace local changes with the cloud workspace? Export your local backup first if needed.'))return;const remote=sync.conflict;sync.conflict=null;applyRemote(remote);syncObserve()}
+function keepLocalCopy(){if(!sync.conflict||!confirm('Replace the cloud workspace with this device’s local data? This affects every approved device. Export a backup of the cloud version first if needed.'))return;const remote=sync.conflict;sync.conflict=null;setBase(remote.revision,remote.payload);syncObserve()}
+function backupCloud(){if(!sync.conflict)return;const url=URL.createObjectURL(new Blob([sync.conflict.payload],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='yihui-rd-cloud-backup.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+
+if(innerWidth<=780)$('sidebar').classList.remove('open');
+render();
+startSync();
+</script></body></html>

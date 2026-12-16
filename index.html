@@ -148,14 +148,16 @@ button.quiet,.back-projects{border-color:transparent}
 .sync-dialog .row button{white-space:nowrap}
 .sync-error{font-size:12px;color:#963f38;overflow-wrap:anywhere}
 .sync-dialog .sync-panel{border-top:1px solid var(--line);padding-top:12px}
+.brand{display:inline-block;text-decoration:none;color:var(--ink)}
+.brand:focus-visible{outline:2px solid #777;outline-offset:4px;border-radius:2px}
 </style></head>
 <body>
 <section id="landing" class="landing" aria-label="Project selection">
- <header class="landing-header"><div><div class="brand">YIHUI</div><div class="brandline">R&amp;D · v0.16</div></div><div class="row landing-tools"><button onclick="openProjects()">Manage projects</button></div></header>
+ <header class="landing-header"><div><a class="brand" href="https://yhcoffee.github.io/" aria-label="YIHUI Workspace">YIHUI</a><div class="brandline">R&amp;D · v0.17</div></div><div class="row landing-tools"><button onclick="openProjects()">Manage projects</button></div></header>
  <main class="landing-content"><div class="landing-heading"><div><h1>Projects</h1><p class="muted">Select a drink to continue its development.</p></div><button class="primary" onclick="openProjects(true)">+ New project</button></div><div id="landingProjects" class="project-grid"></div><button id="landingStatus" class="status landing-status sync-status" onclick="openSyncDetails()" aria-live="polite" title="Open sync and data backup settings">Local workspace</button></main>
 </section>
 <div class="shell" id="workspace" hidden>
-<aside class="sidebar" id="sidebar"><div class="brandwrap"><div><div class="brand">YIHUI</div><div class="brandline">R&amp;D · v0.16</div></div><button class="mobile-menu" id="menubtn" onclick="toggleMenu()" aria-expanded="false">Menu ▾</button></div>
+<aside class="sidebar" id="sidebar"><div class="brandwrap"><div><a class="brand" href="https://yhcoffee.github.io/" aria-label="YIHUI Workspace">YIHUI</a><div class="brandline">R&amp;D · v0.17</div></div><button class="mobile-menu" id="menubtn" onclick="toggleMenu()" aria-expanded="false">Menu ▾</button></div>
 <div class="projectpicker"><button class="back-projects" onclick="goHome()">← All projects</button><select id="projects" aria-label="Select project" onchange="switchProject(this.value)"></select><button class="projectmanage" onclick="openProjects()">Manage projects</button></div>
 <nav id="nav" aria-label="Workflow"></nav><div class="sidebarfoot"><button id="status" class="status sync-status" onclick="openSyncDetails()" aria-live="polite" title="Open sync and data backup settings">Local workspace</button></div></aside>
 <main class="content"><div class="pagehead"><div class="grow"><h1 id="projectTitle"></h1></div><div class="toolbar"><select id="versions" aria-label="Active iteration" onchange="selectVersion(+this.value)"></select><button class="primary" onclick="branch()">+ New iteration</button></div></div><div id="app" class="screen"></div></main>

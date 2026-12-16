@@ -1,0 +1,17 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rndAllowedDevices": {
+      ".read": false,
+      ".write": false
+    },
+    "rnd": {
+      "workspace": {
+        ".read": "auth != null && root.child('rndAllowedDevices').child(auth.uid).val() === true",
+        ".write": "auth != null && root.child('rndAllowedDevices').child(auth.uid).val() === true && newData.exists() && newData.child('updatedBy').val() === auth.uid && ((!data.exists() && newData.child('revision').val() === 1) || (data.exists() && newData.child('revision').val() === data.child('revision').val() + 1))",
+        ".validate": "newData.hasChildren(['revision', 'payload', 'updatedBy', 'updatedAt']) && newData.child('revision').isNumber() && newData.child('payload').isString() && newData.child('updatedBy').isString() && newData.child('updatedAt').isNumber()"
+      }
+    }
+  }
+}

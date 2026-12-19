@@ -178,17 +178,25 @@ body.sync-pending #landing,body.sync-pending #workspace{display:none!important}
 @media(max-width:780px){.landing,.shell{display:block}.landing-sidebar{height:auto;position:sticky;top:0;z-index:25}.landing-content{padding:24px 14px 38px}.landing-sidebar:not(.open) nav,.landing-sidebar:not(.open) .sidebarfoot{display:none}.landing-sidebar.open .sidebarfoot{display:grid}}
 @media(prefers-reduced-motion:no-preference){#startupGate .gate-inner{animation:yh-enter .22s ease-out both}#landing:not([hidden]) .landing-content,#workspace:not([hidden]) .content{animation:yh-enter .22s ease-out both}}
 
+
+/* Same logo inset, label treatment and vertical rhythm as Training Program. */
+.sidebar .brandwrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px}
+.sidebar .brandblock{display:grid;gap:24px;min-width:0}
+.sidebar .brand{font:400 24px/1.2 "Nixie One",Georgia,serif;letter-spacing:.16em;margin:0}
+.sidebar .brandline{font:700 10px/1.5 "DM Sans",Arial,sans-serif;letter-spacing:.14em;color:#858580;text-transform:uppercase;margin:0}
+@media(min-width:781px){.sidebar,.landing-sidebar{padding:29px 15px 17px;gap:0;height:100dvh}.sidebar .brandwrap{margin-bottom:7px}.sidebar .back-projects{margin-bottom:5px}}
+@media(max-width:780px){.sidebar .brandwrap{padding:0 5px}.sidebar .brandblock{gap:5px}.sidebar .brand{font-size:22px}.sidebar .brandline{font-size:10px}}
 </style></head>
 <body class="sync-pending">
 <section id="startupGate" class="startup-gate" role="status" aria-live="polite"><div class="gate-inner"><div class="gate-title">YIHUI</div><div class="gate-message" id="startupMessage">Connecting to the shared R&amp;D workspace…</div><div class="gate-actions"><button id="startupRetry" type="button" hidden onclick="startSync()">Retry connection</button><button id="startupDetails" type="button" hidden onclick="openSyncDetails()">Sync &amp; backup</button></div></div></section>
 <section id="landing" class="landing" aria-label="Project selection">
- <aside class="sidebar landing-sidebar" id="landingNav"><div class="brandwrap"><div><a class="brand" href="https://yhcoffee.github.io/" aria-label="YIHUI Workspace">YIHUI</a><div class="brandline">R&amp;D</div></div><button class="mobile-menu" id="landingMenu" onclick="toggleLandingMenu()" aria-expanded="false" aria-controls="landingNav">Menu ▾</button></div><nav aria-label="Project navigation"><button class="active" onclick="closeLandingMenu()">▦ Projects</button><button onclick="closeLandingMenu();openProjects()">Manage projects</button></nav><div class="sidebarfoot"><button id="landingStatus" class="yh-data-link" onclick="closeLandingMenu();openSyncDetails()"><span class="settings-icon" aria-hidden="true">⚙</span>Data &amp; Backup</button><div class="yh-version">YIHUI · R&amp;D · v1.0</div></div></aside>
+ <aside class="sidebar landing-sidebar" id="landingNav"><div class="brandwrap"><div class="brandblock"><a class="brand" href="https://yhcoffee.github.io/" aria-label="YIHUI Workspace">YIHUI</a><div class="brandline">R&amp;D</div></div><button class="mobile-menu" id="landingMenu" onclick="toggleLandingMenu()" aria-expanded="false" aria-controls="landingNav">Menu ▾</button></div><nav aria-label="Project navigation"><button class="active" onclick="closeLandingMenu()">▦ Projects</button><button onclick="closeLandingMenu();openProjects()">Manage projects</button></nav><div class="sidebarfoot"><button id="landingStatus" class="yh-data-link" onclick="closeLandingMenu();openSyncDetails()"><span class="settings-icon" aria-hidden="true">⚙</span>Data &amp; Backup</button><div class="yh-version">YIHUI · R&amp;D · v1.1</div></div></aside>
  <main class="landing-content"><div class="landing-heading"><div><h1>Projects</h1><p class="muted">Select a drink to continue its development.</p></div><button class="primary" onclick="openProjects(true)">+ New project</button></div><div id="landingProjects" class="project-grid"></div></main>
 </section>
 <div class="shell" id="workspace" hidden>
-<aside class="sidebar" id="sidebar"><div class="brandwrap"><div><a class="brand" href="https://yhcoffee.github.io/" aria-label="YIHUI Workspace">YIHUI</a><div class="brandline">R&amp;D</div></div><button class="mobile-menu" id="menubtn" onclick="toggleMenu()" aria-expanded="false">Menu ▾</button></div>
+<aside class="sidebar" id="sidebar"><div class="brandwrap"><div class="brandblock"><a class="brand" href="https://yhcoffee.github.io/" aria-label="YIHUI Workspace">YIHUI</a><div class="brandline">R&amp;D</div></div><button class="mobile-menu" id="menubtn" onclick="toggleMenu()" aria-expanded="false">Menu ▾</button></div>
 <button class="back-projects" onclick="goHome()">← All projects</button>
-<nav id="nav" aria-label="Workflow"></nav><div class="sidebarfoot"><button id="status" class="yh-data-link" onclick="openSyncDetails()"><span class="settings-icon" aria-hidden="true">⚙</span>Data &amp; Backup</button><div class="yh-version">YIHUI · R&amp;D · v1.0</div></div></aside>
+<nav id="nav" aria-label="Workflow"></nav><div class="sidebarfoot"><button id="status" class="yh-data-link" onclick="openSyncDetails()"><span class="settings-icon" aria-hidden="true">⚙</span>Data &amp; Backup</button><div class="yh-version">YIHUI · R&amp;D · v1.1</div></div></aside>
 <main class="content"><div class="pagehead"><div class="grow"><h1 id="projectTitle"></h1></div><div class="toolbar"><select id="versions" aria-label="Active iteration" onchange="selectVersion(+this.value)"></select><button class="primary" onclick="branch()">+ New iteration</button></div></div><div id="app" class="screen"></div></main>
 </div>
 <input id="file" type="file" accept=".json,application/json" hidden onchange="restore(event)">

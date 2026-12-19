@@ -159,28 +159,47 @@ button.quiet,.back-projects{border-color:transparent}
 .startup-gate .gate-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.startup-gate .gate-actions:empty{display:none}
 
 body.sync-pending #landing,body.sync-pending #workspace{display:none!important}
+
+/* Shared YIHUI navigation footer and entrance transition. */
+.yh-data-link{display:flex;align-items:center;gap:9px;box-sizing:border-box;width:100%;min-height:36px;padding:8px 10px;border:1px solid transparent;border-radius:7px;background:transparent;color:#666;font:500 12px/1.4 "DM Sans",Arial,sans-serif;text-align:left;cursor:pointer;white-space:normal}
+.yh-data-link:hover,.yh-data-link:focus-visible{background:#e5e5e1;color:#181818}
+.yh-data-link .settings-icon{font:400 16px/1 sans-serif;width:18px;text-align:center;flex:none}
+.yh-version{padding:6px 10px 0;font:400 11px/1.5 "DM Sans",Arial,sans-serif;color:#898984;letter-spacing:0;text-transform:none;user-select:text}
+@keyframes yh-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes yh-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){.yh-enter{animation:yh-enter .22s ease-out both}.yh-fade{animation:yh-fade .19s ease-out both}}
+@media(prefers-reduced-motion:reduce){.yh-enter,.yh-fade{animation:none!important;transition:none!important}}
+
+.landing{max-width:none;margin:0;padding:0;display:grid;grid-template-columns:235px minmax(0,1fr);min-height:100vh}
+.landing-content{width:100%;min-width:0;max-width:1130px;margin:0 auto;padding:32px clamp(18px,3.8vw,54px) 55px}
+.landing-sidebar{height:100vh;position:sticky;top:0;display:flex;flex-direction:column;min-width:0;gap:20px}
+.landing-sidebar .sidebarfoot,.sidebarfoot{padding:14px 0 0}
+.shell{grid-template-columns:235px minmax(0,1fr);max-width:none;margin:0}
+@media(max-width:780px){.landing,.shell{display:block}.landing-sidebar{height:auto;position:sticky;top:0;z-index:25}.landing-content{padding:24px 14px 38px}.landing-sidebar:not(.open) nav,.landing-sidebar:not(.open) .sidebarfoot{display:none}.landing-sidebar.open .sidebarfoot{display:grid}}
+@media(prefers-reduced-motion:no-preference){#startupGate .gate-inner{animation:yh-enter .22s ease-out both}#landing:not([hidden]) .landing-content,#workspace:not([hidden]) .content{animation:yh-enter .22s ease-out both}}
+
 </style></head>
 <body class="sync-pending">
 <section id="startupGate" class="startup-gate" role="status" aria-live="polite"><div class="gate-inner"><div class="gate-title">YIHUI</div><div class="gate-message" id="startupMessage">Connecting to the shared R&amp;D workspace…</div><div class="gate-actions"><button id="startupRetry" type="button" hidden onclick="startSync()">Retry connection</button><button id="startupDetails" type="button" hidden onclick="openSyncDetails()">Sync &amp; backup</button></div></div></section>
 <section id="landing" class="landing" aria-label="Project selection">
- <header class="landing-header"><div><a class="brand" href="https://yhcoffee.github.io/" aria-label="YIHUI Workspace">YIHUI</a><div class="brandline">R&amp;D</div></div><div class="row landing-tools"><button onclick="openProjects()">Manage projects</button></div></header>
- <main class="landing-content"><div class="landing-heading"><div><h1>Projects</h1><p class="muted">Select a drink to continue its development.</p></div><button class="primary" onclick="openProjects(true)">+ New project</button></div><div id="landingProjects" class="project-grid"></div><button id="landingStatus" class="status landing-status sync-status" onclick="openSyncDetails()" aria-live="polite" title="Open sync and data backup settings">Local workspace</button><div class="workspace-version footer">YIHUI · R&amp;D · v0.19</div></main>
+ <aside class="sidebar landing-sidebar" id="landingNav"><div class="brandwrap"><div><a class="brand" href="https://yhcoffee.github.io/" aria-label="YIHUI Workspace">YIHUI</a><div class="brandline">R&amp;D</div></div><button class="mobile-menu" id="landingMenu" onclick="toggleLandingMenu()" aria-expanded="false" aria-controls="landingNav">Menu ▾</button></div><nav aria-label="Project navigation"><button class="active" onclick="closeLandingMenu()">▦ Projects</button><button onclick="closeLandingMenu();openProjects()">Manage projects</button></nav><div class="sidebarfoot"><button id="landingStatus" class="yh-data-link" onclick="closeLandingMenu();openSyncDetails()"><span class="settings-icon" aria-hidden="true">⚙</span>Data &amp; Backup</button><div class="yh-version">YIHUI · R&amp;D · v0.20</div></div></aside>
+ <main class="landing-content"><div class="landing-heading"><div><h1>Projects</h1><p class="muted">Select a drink to continue its development.</p></div><button class="primary" onclick="openProjects(true)">+ New project</button></div><div id="landingProjects" class="project-grid"></div></main>
 </section>
 <div class="shell" id="workspace" hidden>
 <aside class="sidebar" id="sidebar"><div class="brandwrap"><div><a class="brand" href="https://yhcoffee.github.io/" aria-label="YIHUI Workspace">YIHUI</a><div class="brandline">R&amp;D</div></div><button class="mobile-menu" id="menubtn" onclick="toggleMenu()" aria-expanded="false">Menu ▾</button></div>
 <button class="back-projects" onclick="goHome()">← All projects</button>
-<nav id="nav" aria-label="Workflow"></nav><div class="sidebarfoot"><button id="status" class="status sync-status" onclick="openSyncDetails()" aria-live="polite" title="Open sync and data backup settings">Local workspace</button><div class="workspace-version">YIHUI · R&amp;D · v0.19</div></div></aside>
+<nav id="nav" aria-label="Workflow"></nav><div class="sidebarfoot"><button id="status" class="yh-data-link" onclick="openSyncDetails()"><span class="settings-icon" aria-hidden="true">⚙</span>Data &amp; Backup</button><div class="yh-version">YIHUI · R&amp;D · v0.20</div></div></aside>
 <main class="content"><div class="pagehead"><div class="grow"><h1 id="projectTitle"></h1></div><div class="toolbar"><select id="versions" aria-label="Active iteration" onchange="selectVersion(+this.value)"></select><button class="primary" onclick="branch()">+ New iteration</button></div></div><div id="app" class="screen"></div></main>
 </div>
 <input id="file" type="file" accept=".json,application/json" hidden onchange="restore(event)">
 <dialog id="projectDialog"><div class="cardhead"><h2 id="projectDialogTitle">Manage projects</h2><button class="quiet" onclick="closeProjects()">Close</button></div><div id="projectList"></div><form id="projectForm" class="stack padtop"><label for="newName">New project name</label><div class="row"><input id="newName" class="grow" required placeholder="Drink name"><button class="primary" type="submit">Add project</button></div></form></dialog>
-<dialog id="syncDialog" class="sync-dialog"><div class="cardhead"><h2>Workspace sync</h2><button class="quiet" onclick="$('syncDialog').close()">Close</button></div>
+<dialog id="syncDialog" class="sync-dialog"><div class="cardhead"><h2>Data &amp; Backup</h2><button class="quiet" onclick="$('syncDialog').close()">Close</button></div>
  <div class="stack"><p id="syncPhase" role="status"></p>
  <p id="syncSetup" class="sync-help" hidden>Firebase has not been configured. Your changes stay in this browser. Export JSON to move a workspace between devices.</p>
  <p id="syncError" class="sync-error" hidden></p>
  <div id="syncConflict" class="stack sync-panel" hidden><strong>Cloud and local changes differ</strong><p class="sync-help">Sync is paused to avoid losing either workspace. Export either version before deciding which to keep.</p><div class="row"><button onclick="backup()">Export local</button><button onclick="backupCloud()">Export cloud</button></div><div class="row"><button onclick="useCloudCopy()">Use cloud version</button><button class="danger" onclick="keepLocalCopy()">Keep local version</button></div></div>
  <button id="syncRetry" onclick="startSync()" hidden>Retry connection</button>
- <details id="backupTools" class="backup-tools"><summary>Data &amp; Backup</summary><div class="stack"><p class="sync-help">Export a backup for safekeeping, or restore an existing workspace from a JSON file.</p><div class="row"><button onclick="backup()">Export JSON</button><button onclick="$('file').click()">Restore</button></div></div></details>
+ <details id="backupTools" class="backup-tools"><summary>Backup &amp; restore</summary><div class="stack"><p class="sync-help">Export a backup for safekeeping, or restore an existing workspace from a JSON file.</p><div class="row"><button onclick="backup()">Export JSON backup</button><button onclick="$('file').click()">Restore JSON backup</button></div></div></details>
  </div></dialog>
 <noscript><p style="padding:20px">This app needs JavaScript. If you are viewing a downloaded HTML preview, open it in a browser or host it on GitHub Pages.</p></noscript>
 <script src="./firebase-config.js"></script>
@@ -274,6 +293,8 @@ function render(animate=false){
  if(robustOpen&&$('robustDetails'))$('robustDetails').open=true;restoreHistoryScroll(treePositions,true);
 }
 function go(i){if(!p())return;tab=i;render(true);if(innerWidth<=780){$('sidebar').classList.remove('open');$('menubtn').setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:'smooth'})}}
+function closeLandingMenu(){$('landingNav').classList.remove('open');$('landingMenu').setAttribute('aria-expanded','false')}
+function toggleLandingMenu(){const open=$('landingNav').classList.toggle('open');$('landingMenu').setAttribute('aria-expanded',String(open))}
 function toggleMenu(){let open=$('sidebar').classList.toggle('open');$('menubtn').setAttribute('aria-expanded',String(open))}
 function switchProject(i){const index=Number(i);if(!Number.isInteger(index)||!db.projects[index])return;db.active=index;tab=0;selectedTimelineFlavor=null;render(true);window.scrollTo({top:0,behavior:'auto'})}
 function selectVersion(i){if(!p()?.versions[i])return;p().selected=i;render(true)}
@@ -474,7 +495,7 @@ function finishInitialSync(){
  if(sync.initialConfirmed||!sync.ready||sync.conflict)return;
  sync.initialConfirmed=true;clearTimeout(sync.startupTimer);render();document.body.classList.remove('sync-pending');$('startupGate').hidden=true;
 }
-function syncStatus(text){sync.phase=text;if(!sync.initialConfirmed){$('startupMessage').textContent=text;if(sync.error||sync.conflict){$('startupRetry').hidden=false;$('startupDetails').hidden=false}}for(const id of ['status','landingStatus']){const el=$(id);if(el)el.textContent=text}if($('syncDialog')?.open)drawSyncDetails()}
+function syncStatus(text){sync.phase=text;if(!sync.initialConfirmed){$('startupMessage').textContent=text;if(sync.error||sync.conflict){$('startupRetry').hidden=false;$('startupDetails').hidden=false}}if($('syncDialog')?.open)drawSyncDetails()}
 function cacheLocal(){try{localStorage.setItem(STORAGE,JSON.stringify(db));return true}catch(_){return false}}
 function setBase(revision,payload){sync.base={databaseURL:FIREBASE_CONFIG.databaseURL,revision,payload};try{localStorage.setItem(SYNC_KEY,JSON.stringify(sync.base))}catch(_){}}
 function readRemote(raw){
@@ -541,7 +562,7 @@ async function pushWorkspace(){
  }
 }
 async function startSync(){
- if(!sync.configured){syncStatus('Firebase setup required. No cloud workspace was loaded.');startupIssue('Firebase setup required. Open Sync & backup to recover a local copy.');return}
+ if(!sync.configured){syncStatus('Firebase setup required. No cloud workspace was loaded.');startupIssue('Firebase setup required. Open Data & Backup to recover a local copy.');return}
  const generation=++sync.generation;sync.ready=false;sync.error=null;sync.connected=false;clearTimeout(sync.timer);clearTimeout(sync.startupTimer);
  if(!sync.initialConfirmed){$('startupRetry').hidden=true;$('startupDetails').hidden=true;sync.startupTimer=setTimeout(()=>{if(generation===sync.generation&&!sync.initialConfirmed)startupIssue('Still connecting to Firebase. Check your connection or retry.')},15000)}
  syncStatus('Connecting to Firebase…');
@@ -562,7 +583,7 @@ async function startSync(){
   sync.uid=user.uid;sync.ref=api.ref(api.database,'rnd/workspace');
   sync.unsub?.();sync.connectionUnsub?.();
   let subscribed=false,starting=false;
-  const failure=error=>{if(generation!==sync.generation)return;sync.error=error;sync.ready=false;syncStatus('Could not sync · Check Firebase connection or setup');startupIssue('Could not load the shared R&D workspace. Retry or open Sync & backup.')};
+  const failure=error=>{if(generation!==sync.generation)return;sync.error=error;sync.ready=false;syncStatus('Could not sync · Check Firebase connection or setup');startupIssue('Could not load the shared R&D workspace. Retry or open Data & Backup.')};
   const accept=remoteSnapshot=>{
    if(generation!==sync.generation||!sync.connected)return;
    try{handleRemote(readRemote(remoteSnapshot.val()));finishInitialSync()}catch(e){failure(e)}
@@ -581,13 +602,13 @@ async function startSync(){
     subscribed=true;sync.unsub=api.onValue(sync.ref,accept,failure);
    }catch(error){failure(error)}finally{starting=false}
   },failure);
- }catch(e){if(generation===sync.generation){sync.error=e;sync.ready=false;syncStatus('Could not connect to Firebase');startupIssue('Could not connect to Firebase. Retry or open Sync & backup.')}}
+ }catch(e){if(generation===sync.generation){sync.error=e;sync.ready=false;syncStatus('Could not connect to Firebase');startupIssue('Could not connect to Firebase. Retry or open Data & Backup.')}}
 }
-function openSyncDetails(){$('backupTools').open=false;drawSyncDetails();$('syncDialog').showModal()}
+function openSyncDetails(){$('backupTools').open=true;drawSyncDetails();$('syncDialog').showModal()}
 function drawSyncDetails(){
- $('syncPhase').textContent=sync.phase;
+ $('syncPhase').textContent=sync.phase;$('syncPhase').hidden=sync.initialConfirmed&&!/error|unavailable|offline|paused|failed|could not|saving|setup|connecting/i.test(sync.phase);
  $('syncSetup').hidden=sync.configured;
- $('syncRetry').hidden=!sync.configured;
+ $('syncRetry').hidden=!sync.configured||(sync.ready&&sync.connected&&!sync.error&&!sync.conflict);
  $('syncConflict').hidden=!sync.conflict;
  const msg=$('syncError');msg.hidden=!sync.error;msg.textContent=sync.error?String(sync.error.message||sync.error):'';
 }

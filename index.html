@@ -237,6 +237,43 @@ body.sync-pending #landing,body.sync-pending #workspace{display:none!important}
  .yh-mobile-header .yh-mobile-brand{font:400 20px/1.2 "Nixie One",Georgia,serif;letter-spacing:.16em;color:#171717;text-decoration:none;margin:0;padding:0;white-space:nowrap}
 }
 @media print{.yh-mobile-header{display:none!important}}
+
+/* Match the staff recipe editor: amount first, compact reorderable ingredient and method rows. */
+.formulation-editor{max-width:780px}
+.formulation-editor .form-section .field input,.formulation-editor .form-section .field textarea{border-radius:5px}
+.formulation-editor .form-section+.form-section{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+.form-section-head{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.form-section-head h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.form-section-head button{font-size:12px;min-height:36px;padding:7px 10px}
+.form-edit-line{display:grid;grid-template-columns:28px 115px minmax(0,1fr) 40px;gap:8px;align-items:start;margin-bottom:8px;min-width:0}
+.form-edit-line.step-line{grid-template-columns:28px minmax(0,1fr) 40px}
+.form-edit-line input,.form-edit-line textarea{width:100%;min-width:0;padding:10px;border-radius:5px}
+.form-edit-line textarea{min-height:70px}
+.form-grip{align-self:stretch;display:grid;place-items:center;background:transparent;border:1px solid transparent;color:#777;font-size:21px;cursor:grab;touch-action:none;user-select:none;padding:0}
+.form-grip:hover,.form-grip:focus-visible{background:var(--soft);border-color:var(--line)}
+.form-remove{padding:0;font-size:22px;line-height:1;min-height:42px;border-radius:5px}
+.form-sort-ghost{position:fixed;z-index:9999;pointer-events:none;background:#fff;border:1px solid #aaa;border-radius:7px;box-shadow:0 12px 30px #0003;opacity:.95;overflow:hidden}
+.form-sort-slot{border:1px dashed #aaa;background:var(--soft);border-radius:5px;margin-bottom:8px}
+.form-sort-source{display:none!important}
+.form-role-line{display:grid;grid-template-columns:minmax(110px,1fr) minmax(110px,1fr) minmax(0,1.5fr);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.form-role-name{overflow-wrap:anywhere;font-size:12px}
+.formulation-editor details{margin-top:16px}
+.formulation-editor details summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600}
+.form-transfer{display:grid;gap:10px}
+.form-transfer-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.form-transfer-code{font-size:24px;font-weight:650;letter-spacing:.15em;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:6px;padding:6px 12px;min-width:92px;text-align:center;user-select:all}
+.form-transfer-controls a{color:var(--ink);text-decoration:underline;font-size:13px;padding:7px 2px}
+.form-transfer-status{color:var(--muted);font-size:12px;min-height:18px;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .form-edit-line{grid-template-columns:24px 80px minmax(0,1fr) 36px;gap:6px}
+ .form-edit-line.step-line{grid-template-columns:24px minmax(0,1fr) 36px}
+ .form-edit-line input,.form-edit-line textarea{font-size:16px;padding:9px 7px}
+ .form-role-line{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .form-role-name{grid-column:1/-1}
+ .form-role-line input,.form-role-line select{font-size:16px}
+}
+@media(max-width:350px){.form-edit-line{grid-template-columns:22px 70px minmax(0,1fr) 32px;gap:4px}.form-edit-line.step-line{grid-template-columns:22px minmax(0,1fr) 32px}}
+
 </style><style id="yh-native-route-style">
 /* Native document transition: navigation is never held for the effect. */
 @media (prefers-reduced-motion:no-preference) {
@@ -402,14 +439,14 @@ html.yh-native-ripple::view-transition-new(yh-wave) {
 
 <section id="startupGate" class="startup-gate" role="status" aria-live="polite"><div class="gate-inner"><div class="gate-title">YIHUI</div><div class="gate-message" id="startupMessage">Connecting to the shared R&amp;D workspace…</div><div class="gate-actions"><button id="startupRetry" type="button" hidden onclick="startSync()">Retry connection</button><button id="startupDetails" type="button" hidden onclick="openSyncDetails()">Sync &amp; backup</button></div></div></section>
 <section id="landing" class="landing" aria-label="Project selection">
- <aside class="sidebar landing-sidebar" id="landingNav"><div class="brandwrap"><div class="brandblock"><a class="brand" href="https://yhcoffee.github.io/" aria-label="YIHUI Workspace">YIHUI</a><div class="brandline">R&amp;D</div></div><button type="button" class="rnd-nav-close" id="landingMenuClose" onclick="closeLandingMenu()" aria-label="Close menu">×</button></div><nav aria-label="Project navigation"><button class="active" onclick="closeLandingMenu()">▦ Projects</button><button onclick="closeLandingMenu();openProjects()">Manage projects</button></nav><div class="sidebarfoot"><button id="landingStatus" class="yh-data-link" onclick="closeLandingMenu();openSyncDetails()"><span class="settings-icon" aria-hidden="true">⚙</span>Data &amp; Backup</button><div class="yh-version">YIHUI · R&amp;D · v1.6</div></div></aside>
+ <aside class="sidebar landing-sidebar" id="landingNav"><div class="brandwrap"><div class="brandblock"><a class="brand" href="https://yhcoffee.github.io/" aria-label="YIHUI Workspace">YIHUI</a><div class="brandline">R&amp;D</div></div><button type="button" class="rnd-nav-close" id="landingMenuClose" onclick="closeLandingMenu()" aria-label="Close menu">×</button></div><nav aria-label="Project navigation"><button class="active" onclick="closeLandingMenu()">▦ Projects</button><button onclick="closeLandingMenu();openProjects()">Manage projects</button></nav><div class="sidebarfoot"><button id="landingStatus" class="yh-data-link" onclick="closeLandingMenu();openSyncDetails()"><span class="settings-icon" aria-hidden="true">⚙</span>Data &amp; Backup</button><div class="yh-version">YIHUI · R&amp;D · v1.7</div></div></aside>
  <header class="rnd-mobilebar yh-mobile-header"><button type="button" class="rnd-menu-trigger yh-menu-trigger" id="landingMenu" onclick="toggleLandingMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="landingNav"><svg class="yh-menu-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg><span>Menu</span></button><a class="brand yh-mobile-brand" href="https://yhcoffee.github.io/" aria-label="YIHUI home">YIHUI</a></header>
  <main class="landing-content"><div class="landing-heading"><div><h1>Projects</h1><p class="muted">Select a drink to continue its development.</p></div><button class="primary" onclick="openProjects(true)">+ New project</button></div><div id="landingProjects" class="project-grid"></div></main>
 </section>
 <div class="shell" id="workspace" hidden>
 <aside class="sidebar" id="sidebar"><div class="brandwrap"><div class="brandblock"><a class="brand" href="https://yhcoffee.github.io/" aria-label="YIHUI Workspace">YIHUI</a><div class="brandline">R&amp;D</div></div><button type="button" class="rnd-nav-close" id="workMenuClose" onclick="closeWorkspaceMenu()" aria-label="Close menu">×</button></div>
 <button class="back-projects" onclick="goHome()">← All projects</button>
-<nav id="nav" aria-label="Workflow"></nav><div class="sidebarfoot"><button id="status" class="yh-data-link" onclick="openSyncDetails()"><span class="settings-icon" aria-hidden="true">⚙</span>Data &amp; Backup</button><div class="yh-version">YIHUI · R&amp;D · v1.6</div></div></aside>
+<nav id="nav" aria-label="Workflow"></nav><div class="sidebarfoot"><button id="status" class="yh-data-link" onclick="openSyncDetails()"><span class="settings-icon" aria-hidden="true">⚙</span>Data &amp; Backup</button><div class="yh-version">YIHUI · R&amp;D · v1.7</div></div></aside>
 <header class="rnd-mobilebar yh-mobile-header"><button type="button" class="rnd-menu-trigger yh-menu-trigger" id="menubtn" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><svg class="yh-menu-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg><span>Menu</span></button><a class="brand yh-mobile-brand" href="https://yhcoffee.github.io/" aria-label="YIHUI home">YIHUI</a></header>
 <main class="content"><div class="pagehead"><div class="grow"><h1 id="projectTitle"></h1></div><div class="toolbar"><select id="versions" aria-label="Active iteration" onchange="selectVersion(+this.value)"></select><button class="primary" onclick="branch()">+ New iteration</button></div></div><div id="app" class="screen"></div></main>
 </div>
@@ -494,7 +531,7 @@ function migrate(x){
 let db,localWorkspaceLoaded=false;try{const raw=localStorage.getItem(STORAGE);const parsed=raw?JSON.parse(raw):null;if(parsed&&Array.isArray(parsed.projects)){db=migrate(parsed);localWorkspaceLoaded=true}else db={projects:[],active:-1}}catch(e){db={projects:[],active:-1}}db.active=-1;
 let tab=0;
 const p=()=>db.projects[db.active],v=()=>p().versions[p().selected];
-function save(){const saved=cacheLocal();syncObserve();if(!saved&&(!sync.configured||!sync.ready||!sync.connected))syncStatus('Storage unavailable — export backup')}
+function save(){const saved=cacheLocal();syncObserve();drawTransfer();if(!saved&&(!sync.configured||!sync.ready||!sync.connected))syncStatus('Storage unavailable — export backup')}
 function setField(scope,key,val){const obj=scope==='p'?p():v();obj[key]=val;if(scope==='p'&&key==='name'){$('projectTitle').textContent=val||'Untitled drink'}if(scope==='v'&&key==='label'){document.querySelectorAll('.node.selected,.mobile-node.selected').forEach(node=>{if(!v().released){const sub=node.querySelector('.node-label');if(sub)sub.textContent=val||'Prototype';node.title=val||v().name}})}save()}
 function field(scope,key,label,placeholder='',area=true){let obj=scope==='p'?p():v(),id='field-'+scope+'-'+key;return '<div class="field"><label for="'+id+'">'+esc(label)+'</label>'+(area?'<textarea id="'+id+'" placeholder="'+esc(placeholder)+'" oninput="setField(\''+scope+'\',\''+key+'\',this.value)">'+esc(obj[key])+'</textarea>':'<input id="'+id+'" placeholder="'+esc(placeholder)+'" value="'+esc(obj[key])+'" oninput="setField(\''+scope+'\',\''+key+'\',this.value)">')+'</div>'}
 function renderLanding(){
@@ -512,6 +549,7 @@ function render(animate=false){
  $('projectTitle').textContent=p().name||'Untitled drink';
  $('versions').innerHTML=p().versions.map((o,i)=>'<option value="'+i+'" '+(i===p().selected?'selected':'')+'>'+esc(o.name+(o.released?' · Approved':''))+'</option>').join('');
  $('app').innerHTML=[concept,formulation,sensory,targetSection,iteration,approval][tab]();
+ if(tab===1)hookFormSort();
  if(animate){$('app').classList.remove('enter');void $('app').offsetWidth;$('app').classList.add('enter')}
  draw();save();
  if(robustOpen&&$('robustDetails'))$('robustDetails').open=true;restoreHistoryScroll(treePositions,true);
@@ -540,16 +578,97 @@ function removeProject(i){const project=db.projects[i];if(!project||!confirm('De
 $('projectForm').addEventListener('submit',e=>{e.preventDefault();let n=$('newName').value.trim();if(!n)return;let x=blank();x.name=n;db.projects.push(x);$('newName').value='';switchProject(db.projects.length-1);closeProjects()});
 function nextName(release=false){let project=p();project.versions.forEach(ver=>recordVersion(project,ver.name));const counters=project.versionCounters||{0:1};let major=Math.max(0,...Object.keys(counters).map(k=>Number(k)).filter(Number.isFinite));return release?'V'+(major+1)+'.0':'V'+major+'.'+((Number(counters[major])||0)+1)}
 function inheritFlavors(parent){return copy(parent.flavors).map(f=>({...f,inheritedFrom:parent.name}))}
-function branch(){let parent=v(),x=copy(parent);Object.assign(x,{id:uid(),name:nextName(),parent:parent.name,parentId:parent.id,released:false,label:'',scores:blankScores(),flavors:inheritFlavors(parent),robust:[null,null,null,null,null],hypothesis:'',variable:'',observations:'',conclusion:'',checks:{}});recordVersion(p(),x.name);p().versions.push(x);p().selected=p().versions.length-1;p().compareIds=[...new Set([...p().compareIds,parent.id,x.id])];render(true)}
+function branch(){let parent=v(),x=copy(parent);Object.assign(x,{id:uid(),name:nextName(),parent:parent.name,parentId:parent.id,released:false,label:'',scores:blankScores(),flavors:inheritFlavors(parent),robust:[null,null,null,null,null],hypothesis:'',variable:'',observations:'',conclusion:'',checks:{}});delete x.recipeTransfer;recordVersion(p(),x.name);p().versions.push(x);p().selected=p().versions.length-1;p().compareIds=[...new Set([...p().compareIds,parent.id,x.id])];render(true)}
 function deletionBlock(project,target){if(project.versions.length<=1)return 'Keep at least one iteration in the project.';if(target.released||project.approved?.id===target.id||project.approved?.name===target.name)return 'Approved versions are retained.';if(project.versions.some(ver=>ver.parentId===target.id||(!ver.parentId&&ver.parent===target.name)))return 'Delete child iterations first to preserve branch history.';return ''}
 function deleteIteration(){const project=p(),target=v(),reason=deletionBlock(project,target);if(reason){alert(reason);return false}if(!confirm('Delete '+target.name+' and its formulation, tasting data and notes? This cannot be undone.'))return false;recordVersion(project,target.name);const idx=project.selected,parent=project.versions.find(ver=>ver.id===target.parentId);project.versions.splice(idx,1);project.compareIds=project.compareIds.filter(id=>id!==target.id);project.selected=parent?project.versions.indexOf(parent):Math.min(idx,project.versions.length-1);go(ITERATION_TAB);return true}
 function card(title,body,sub='',right=''){return '<section class="card"><div class="cardhead"><div><h2>'+esc(title)+'</h2>'+(sub?'<p class="muted">'+esc(sub)+'</p>':'')+'</div>'+right+'</div>'+body+'</section>'}
 function concept(){return card('Inspiration & direction','<div class="stack">'+field('p','name','Project name','Drink name',false)+field('p','inspiration','Inspiration','What sparked this drink?')+field('p','intended','Intended flavors','What would you like to bring out?')+field('p','concept','Story','What does it connect to or inspire?')+'</div><div class="actions"><button class="primary" onclick="go(1)">Continue to formulation →</button></div>')}
+function ingredientAmount(a){
+ if(typeof a.amount==='string')return a.amount;
+ return a.g===''||a.g==null?'':String(a.g)+' g';
+}
+function gramsForAmount(value){
+ const m=/^\s*(\d+(?:\.\d*)?|\.\d+)\s*(?:g|grams?)?\s*$/i.exec(value);
+ return m&&Number.isFinite(+m[1])?+m[1]:'';
+}
+function recipeAmount(a){
+ const amount=ingredientAmount(a).trim();
+ return /^\d+(?:\.\d*)?$|^\.\d+$/.test(amount)?amount+' g':amount;
+}
+function formulationSteps(ver=v()){
+ return Array.isArray(ver.methodSteps)?ver.methodSteps:String(ver.method||'').split(/\r?\n(?:\s*\r?\n)*/).filter(s=>s.trim());
+}
 function formulation(){
- let rows=v().ingredients.map((a,i)=>'<tr><td class="wide" data-label="Ingredient"><input aria-label="Ingredient '+(i+1)+'" value="'+esc(a.name)+'" placeholder="Ingredient" oninput="ingredient('+i+',\'name\',this.value)"></td><td data-label="Grams"><input class="smallnum" type="number" min="0" step="0.1" inputmode="decimal" aria-label="Grams" value="'+esc(a.g??'')+'" oninput="ingredient('+i+',\'g\',this.value)"></td><td data-label="Role"><select aria-label="Role" onchange="ingredient('+i+',\'role\',this.value)">'+roles.map(r=>'<option '+(r===a.role?'selected':'')+'>'+r+'</option>').join('')+'</select></td><td class="wide" data-label="Contribution / notes"><input aria-label="Contribution" value="'+esc(a.note)+'" placeholder="Optional" oninput="ingredient('+i+',\'note\',this.value)"></td><td><button class="remove" onclick="v().ingredients.splice('+i+',1);render()" aria-label="Remove ingredient '+(i+1)+'">Remove</button></td></tr>').join('');
- return card('Formulation','<div class="tablewrap"><table class="mobile-editor"><thead><tr><th>Ingredient</th><th>Grams</th><th>Role</th><th>Contribution / notes</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'+(rows?'':'<div class="empty">Add ingredients to build the prototype.</div>')+'<div class="row padtop"><button onclick="addIngredient()">+ Ingredient</button><span id="total" class="right"></span></div><div class="divider"></div><div class="stack">'+field('v','method','Preparation / extraction','Method, temperature, extraction and technique')+field('v','cost','Cost per serving (optional)','$ per serving',false)+'</div><div class="actions"><button class="primary" onclick="go(2)">Taste prototype →</button></div>','Build '+v().name)}
-function addIngredient(){v().ingredients.push({name:'',g:'',role:'Foundation',note:''});render()}
-function ingredient(i,k,val){v().ingredients[i][k]=k==='g'?(val===''?'':Math.max(0,+val||0)):val;save();draw()}
+ const ver=v(),rows=ver.ingredients.map((a,i)=>`<div class="form-edit-line" data-form-row="${i}"><button type="button" class="form-grip" data-form-grip="ingredient" aria-label="Reorder ingredient ${i+1}; drag or use arrow keys" title="Drag to reorder · ↑ ↓">⠿</button><input aria-label="Ingredient ${i+1} amount" placeholder="Amount" value="${esc(ingredientAmount(a))}" oninput="ingredient(${i},'amount',this.value)"><input aria-label="Ingredient ${i+1} name" placeholder="Ingredient" value="${esc(a.name)}" oninput="ingredient(${i},'name',this.value)"><button class="form-remove" aria-label="Remove ingredient ${i+1}" onclick="removeFormRow('ingredient',${i})">×</button></div>`).join('');
+ const steps=formulationSteps(ver).map((step,i)=>`<div class="form-edit-line step-line" data-form-row="${i}"><button class="form-grip" data-form-grip="step" aria-label="Reorder method step ${i+1}; drag or use arrow keys" title="Drag to reorder · ↑ ↓">⠿</button><textarea aria-label="Method step ${i+1}" placeholder="Step ${i+1}" oninput="editFormStep(${i},this.value)">${esc(step)}</textarea><button class="form-remove" aria-label="Remove step ${i+1}" onclick="removeFormRow('step',${i})">×</button></div>`).join('');
+ const roleRows=ver.ingredients.map((a,i)=>`<div class="form-role-line"><span class="form-role-name" data-role-name="${i}">${esc(a.name||'Ingredient '+(i+1))}</span><select aria-label="Ingredient ${i+1} role" onchange="ingredient(${i},'role',this.value)">${roles.map(r=>`<option ${r===a.role?'selected':''}>${esc(r)}</option>`).join('')}</select><input aria-label="Ingredient ${i+1} contribution" placeholder="Contribution / notes" value="${esc(a.note)}" oninput="ingredient(${i},'note',this.value)"></div>`).join('');
+ return card('Formulation',`<div class="formulation-editor">
+ <div class="form-section stack">${field('v','recipeName','Recipe name (optional)',p().name,false)}<div class="fields2"><div class="field"><label for="recipePrep">Total prep (minutes)</label><input id="recipePrep" type="number" inputmode="numeric" min="1" max="10080" step="1" placeholder="Optional" value="${esc(ver.recipePrep??'')}" oninput="setField('v','recipePrep',this.value)"></div><div class="field"><label for="recipeHandsOn">Hands-on time (minutes)</label><input id="recipeHandsOn" type="number" inputmode="numeric" min="0" max="10080" step="1" placeholder="Optional" value="${esc(ver.recipeHandsOn??'')}" oninput="setField('v','recipeHandsOn',this.value)"></div></div>
+ ${field('v','recipeDescription','Description','Yield, batch size or serving context')}</div>
+ <div class="form-section"><div class="form-section-head"><h3>Ingredients</h3><button onclick="addIngredient()">+ Ingredient</button></div><div id="formIngredients">${rows||'<p class="muted">Add ingredients to build the prototype.</p>'}</div><div class="row spread"><small>Use g, ml, pulls, pcs, etc. Bare numbers count as grams.</small><strong id="total"></strong></div>
+ <details id="formRoles"><summary>Ingredient roles &amp; contributions</summary>${roleRows||'<p class="muted">Add an ingredient first.</p>'}</details></div>
+ <div class="form-section"><div class="form-section-head"><h3>Method</h3><button onclick="addFormStep()">+ Step</button></div><div id="formSteps">${steps||'<p class="muted">Add preparation steps in order.</p>'}</div></div>
+ <div class="form-section stack">${field('v','recipeNotes','Staff notes / QC','Important preparation or quality checks')}<details id="formCost"><summary>R&amp;D cost per serving</summary><div class="padtop">${field('v','cost','Cost per serving (optional)','$ per serving',false)}</div></details></div>
+ <div class="form-section form-transfer"><div class="form-section-head"><h3>Transfer to recipe app</h3></div><div class="form-transfer-controls"><span id="transferCode" class="form-transfer-code" hidden></span><button id="publishTransfer" onclick="publishRecipeTransfer()">Generate UID</button><button id="copyTransfer" onclick="copyRecipeTransfer()" hidden>Copy UID</button><a id="openRecipeTransfer" href="../recipe/" hidden>Open recipe app ↗</a></div><p id="transferStatus" class="form-transfer-status" role="status" aria-live="polite">Generate a four-digit UID for this iteration.</p></div>
+ <div class="actions"><button class="primary" onclick="go(2)">Taste prototype →</button></div></div>`,'Build '+ver.name)
+}
+function formRender(){const rolesOpen=$('formRoles')?.open,costOpen=$('formCost')?.open;render();if($('formRoles'))$('formRoles').open=!!rolesOpen;if($('formCost'))$('formCost').open=!!costOpen}
+function addIngredient(){v().ingredients.push({name:'',g:'',amount:'',role:'Foundation',note:''});formRender();$('formIngredients').lastElementChild?.querySelector('input')?.focus()}
+function ingredient(i,k,val){const a=v().ingredients[i];a[k]=val;if(k==='amount')a.g=gramsForAmount(val);if(k==='name'){const label=document.querySelector('[data-role-name="'+i+'"]');if(label)label.textContent=val||'Ingredient '+(i+1)}save();draw()}
+function setFormSteps(steps){v().methodSteps=steps;v().method=steps.join('\n\n')}
+function editFormStep(i,val){const steps=formulationSteps().slice();steps[i]=val;setFormSteps(steps);save()}
+function addFormStep(){setFormSteps([...formulationSteps(),'']);formRender();$('formSteps').lastElementChild?.querySelector('textarea')?.focus()}
+function removeFormRow(kind,i){if(kind==='ingredient')v().ingredients.splice(i,1);else{const steps=formulationSteps().slice();steps.splice(i,1);setFormSteps(steps)}formRender()}
+function moveFormRow(kind,from,to){const list=kind==='ingredient'?v().ingredients:formulationSteps().slice();if(from===to||to<0||to>=list.length||from<0||from>=list.length)return;list.splice(to,0,list.splice(from,1)[0]);if(kind==='step')setFormSteps(list);formRender();const root=$(kind==='ingredient'?'formIngredients':'formSteps');root?.children[to]?.querySelector('.form-grip')?.focus({preventScroll:true})}
+function hookFormSort(){
+ for(const id of ['formIngredients','formSteps']){
+  const root=$(id);if(!root)continue;const kind=id==='formIngredients'?'ingredient':'step';let drag=null;
+  root.addEventListener('keydown',e=>{const grip=e.target.closest('[data-form-grip]');if(!grip||!['ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const from=+grip.closest('[data-form-row]').dataset.formRow;moveFormRow(kind,from,from+(e.key==='ArrowUp'?-1:1))});
+  root.addEventListener('pointerdown',e=>{const grip=e.target.closest('[data-form-grip]');if(!grip||e.button!==0||drag)return;const row=grip.closest('[data-form-row]'),rect=row.getBoundingClientRect(),ghost=row.cloneNode(true),slot=document.createElement('div');ghost.classList.add('form-sort-ghost');ghost.setAttribute('aria-hidden','true');ghost.style.cssText=`width:${rect.width}px;height:${rect.height}px;left:${rect.left}px;top:${rect.top}px`;slot.className='form-sort-slot';slot.style.height=rect.height+'px';row.before(slot);row.classList.add('form-sort-source');document.body.append(ghost);drag={id:e.pointerId,row,slot,ghost,from:+row.dataset.formRow,x:e.clientX-rect.left,y:e.clientY-rect.top};root.setPointerCapture(e.pointerId);e.preventDefault()});
+  root.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;drag.ghost.style.left=(e.clientX-drag.x)+'px';drag.ghost.style.top=(e.clientY-drag.y)+'px';const rows=[...root.querySelectorAll('[data-form-row]')].filter(row=>row!==drag.row);const target=rows.find(row=>{const r=row.getBoundingClientRect();return e.clientY<r.top+r.height/2});if(target)target.before(drag.slot);else root.append(drag.slot);e.preventDefault()});
+  const finish=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;const to=[...root.children].filter(row=>row!==d.row).indexOf(d.slot);d.row.classList.remove('form-sort-source');d.ghost.remove();d.slot.remove();try{root.releasePointerCapture(e.pointerId)}catch(_){}if(e.type==='pointerup'&&to>=0&&to!==d.from)moveFormRow(kind,d.from,to)};
+  root.addEventListener('pointerup',finish);root.addEventListener('pointercancel',finish);root.addEventListener('lostpointercapture',finish);
+ }
+}
+function recipeTransferData(project= p(),ver=v()){
+ const name=String(ver.recipeName||'').trim()||project.name.trim(),prep=String(ver.recipePrep??'').trim(),hands=String(ver.recipeHandsOn??'').trim();
+ return {name,description:String(ver.recipeDescription||'').trim(),prepMinutes:prep?Number(prep):null,handsOnMinutes:hands?Number(hands):null,ingredients:ver.ingredients.map(a=>({name:String(a.name||'').trim(),amount:recipeAmount(a)})).filter(a=>a.name||a.amount),steps:formulationSteps(ver).map(s=>String(s).trim()).filter(Boolean),notes:String(ver.recipeNotes||'').trim()};
+}
+function transferError(recipe){
+ if(!recipe.name||recipe.name.length>110)return 'Enter a recipe name of up to 110 characters.';
+ if(recipe.description.length>450)return 'Keep the description within 450 characters.';
+ if(recipe.prepMinutes!==null&&(!Number.isInteger(recipe.prepMinutes)||recipe.prepMinutes<1||recipe.prepMinutes>10080))return 'Enter a valid whole-minute prep time (1–10080).';
+ if(recipe.handsOnMinutes!==null&&(!Number.isInteger(recipe.handsOnMinutes)||recipe.handsOnMinutes<0||recipe.prepMinutes===null||recipe.handsOnMinutes>recipe.prepMinutes))return 'Hands-on time must be a whole number no greater than total prep.';
+ if(!recipe.ingredients.length||recipe.ingredients.some(a=>!a.name))return 'Add at least one named ingredient.';
+ if(!recipe.steps.length)return 'Add at least one method step.';
+ return '';
+}
+function transferSame(a,b){return JSON.stringify(canonical(a))===JSON.stringify(canonical(b))}
+function transferConfirmed(ver){
+ if(!ver.recipeTransfer||!sync.ready||!sync.connected||sync.conflict||!sync.base?.payload)return false;
+ try{const remote=JSON.parse(sync.base.payload).projects.find(x=>x.id===p().id)?.versions.find(x=>x.id===ver.id)?.recipeTransfer;return !!remote&&transferSame(remote,ver.recipeTransfer)}catch(_){return false}
+}
+function transferCodeCollision(ver){return !!ver.recipeTransfer?.code&&db.projects.some(project=>project.versions.some(x=>x.id!==ver.id&&x.recipeTransfer?.code===ver.recipeTransfer.code))}
+function drawTransfer(){
+ if(!$('publishTransfer')||!p())return;
+ const ver=v(),entry=ver.recipeTransfer,recipe=recipeTransferData(),valid=!transferError(recipe),current=!!entry&&transferSame(entry.recipe,recipe),confirmed=!!entry&&transferConfirmed(ver),ready=sync.ready&&sync.connected&&!sync.conflict&&!sync.error,collision=transferCodeCollision(ver),usable=current&&confirmed&&ready&&!collision;
+ $('publishTransfer').textContent=entry?(collision?'Replace UID':'Update UID'):'Generate UID';$('publishTransfer').disabled=!ready||!valid||usable;
+ $('transferCode').hidden=!entry;$('transferCode').textContent=entry?.code||'';
+ $('copyTransfer').hidden=!usable;$('openRecipeTransfer').hidden=!usable;
+ if(usable)$('openRecipeTransfer').href='../recipe/?rnd='+encodeURIComponent(entry.code);
+ $('transferStatus').textContent=!ready?'Connect to Firebase and resolve any sync conflicts to transfer recipes.':!valid?transferError(recipe):!entry?'Generate a four-digit UID, then import it in the recipe app.':collision?'This UID is already in use. Replace it before importing.':!current?'Formulation changed. Update the UID before importing.':!confirmed?'Waiting for cloud confirmation…':'Ready to import · '+ver.name+' · Saved snapshot';
+}
+function publishRecipeTransfer(){
+ const recipe=recipeTransferData(),error=transferError(recipe);if(error){alert(error);return}
+ if(!sync.ready||!sync.connected||sync.conflict||sync.error)return;
+ const ver=v(),old=ver.recipeTransfer,used=new Set(db.projects.flatMap(project=>project.versions.filter(x=>x.id!==ver.id).map(x=>x.recipeTransfer?.code)).filter(Boolean));
+ const available=Array.from({length:10000},(_,i)=>String(i).padStart(4,'0')).filter(code=>!used.has(code));
+ const existing=old?.code&&/^\d{4}$/.test(old.code)&&!used.has(old.code)?old.code:null;
+ if(!existing&&!available.length){alert('All transfer UIDs are in use. Remove an unused iteration before generating another.');return}
+ const code=existing||available[Math.floor(Math.random()*available.length)];
+ ver.recipeTransfer={code,recipe,version:ver.name};save();drawTransfer();
+}
+async function copyRecipeTransfer(){if(transferCodeCollision(v())||!transferConfirmed(v())||!transferSame(v().recipeTransfer.recipe,recipeTransferData()))return;try{await navigator.clipboard.writeText(v().recipeTransfer.code);if($('transferStatus'))$('transferStatus').textContent='UID copied. Open the recipe app to import.'}catch(_){if($('transferStatus'))$('transferStatus').textContent='Select and copy the displayed UID.'}}
 function valueText(n){return n===null?'—':String(n)}
 function controls(t,indices){let a=t?p().target:v().scores;return '<div class="scoregrid">'+indices.map(i=>'<div class="scorerow"><label for="'+(t?'t':'a')+'-'+i+'">'+axes[i]+'</label><input id="'+(t?'t':'a')+'-'+i+'" aria-label="'+(t?'Target ':'Actual ')+axes[i]+'" type="range" min="0" max="10" step="1" value="'+(a[i]??5)+'" oninput="rate('+t+','+i+',this.value)" onchange="rate('+t+','+i+',this.value)"><div class="scoreval"><button id="'+(t?'tv':'av')+i+'" title="Set midpoint or clear score" onclick="toggleRate('+t+','+i+')">'+valueText(a[i])+'</button></div></div>').join('')+'</div>'}
 function rate(t,i,n){(t?p().target:v().scores)[i]=score(n);$( (t?'tv':'av')+i).textContent=valueText(score(n));save();draw()}
@@ -703,10 +822,11 @@ function iteration(){
  +card('Compare iterations','<div class="row spread" style="margin-bottom:10px"><small>Select the versions to overlay.</small><div class="row"><button class="quiet" onclick="chooseComparison(\'pair\')">Parent + current</button><button class="quiet" onclick="chooseComparison(\'all\')">All</button><button class="quiet" onclick="chooseComparison(\'none\')">Clear</button></div></div><div id="comparePicker">'+comparisonPicker()+'</div><div class="padtop">'+graphBoxes(false)+'</div><details class="padtop"><summary>Score breakdown</summary><div class="scrolltable" id="comparisonTable"></div></details>')
  +card('Experiment notes','<div class="stack">'+field('v','label','Iteration label (optional)','e.g. Acidity adjustment',false)+'<div class="fields2">'+field('v','hypothesis','Hypothesis','What do you expect?')+field('v','variable','Changed variable','What changed from the parent?')+field('v','observations','Tasting observations','What happened?')+field('v','conclusion','Conclusion / next action','What should happen next?')+'</div></div><div class="actions"><button class="primary" onclick="go(APPROVAL_TAB)">Review for approval →</button></div>')
 }
-function approval(){let a=p().approved,selected=v();return robustnessCard()+card('Production recipe','<div class="stack">'+field('v','sop','Batch preparation and serving SOP','Final batch recipe, assembly and garnish')+'<div class="readiness">Approval creates '+esc(nextName(true))+' as a separate release. The selected prototype and its history remain intact.</div><div class="actions"><button class="primary" onclick="approve()" '+(selected.released?'disabled':'')+'>Approve '+esc(selected.name)+' as '+esc(nextName(true))+'</button></div></div>')+card('Latest approved recipe',a?'<div class="row"><h3>'+esc(a.name)+'</h3><span class="tag release">Approved</span></div><table class="padtop"><thead><tr><th>Ingredient</th><th>Grams</th></tr></thead><tbody>'+a.ingredients.map(i=>'<tr><td>'+esc(i.name)+'</td><td>'+esc(i.g??'')+'</td></tr>').join('')+'</tbody></table><div class="stack padtop"><p style="white-space:pre-wrap">'+esc(a.method)+'</p><p style="white-space:pre-wrap">'+esc(a.sop)+'</p>'+(a.cost?'<small>Cost: '+esc(a.cost)+'</small>':'')+'</div>':'<div class="empty">No approved release yet.</div>')}
-function approve(){if(v().released)return;let name=nextName(true);if(!confirm('Approve '+v().name+' as '+name+'?'))return;let x=copy(v());x.parent=v().name;x.parentId=v().id;x.id=uid();x.name=name;x.released=true;p().approved=copy(x);recordVersion(p(),x.name);p().versions.push(x);p().selected=p().versions.length-1;p().compareIds=[...new Set([...p().compareIds,x.id])];render(true)}
+function approval(){let a=p().approved,selected=v();return robustnessCard()+card('Production recipe','<div class="stack">'+field('v','sop','Batch preparation and serving SOP','Final batch recipe, assembly and garnish')+'<div class="readiness">Approval creates '+esc(nextName(true))+' as a separate release. The selected prototype and its history remain intact.</div><div class="actions"><button class="primary" onclick="approve()" '+(selected.released?'disabled':'')+'>Approve '+esc(selected.name)+' as '+esc(nextName(true))+'</button></div></div>')+card('Latest approved recipe',a?'<div class="row"><h3>'+esc(a.name)+'</h3><span class="tag release">Approved</span></div><table class="padtop"><thead><tr><th>Ingredient</th><th>Amount</th></tr></thead><tbody>'+a.ingredients.map(i=>'<tr><td>'+esc(i.name)+'</td><td>'+esc(recipeAmount(i))+'</td></tr>').join('')+'</tbody></table><div class="stack padtop"><p style="white-space:pre-wrap">'+esc(a.method)+'</p><p style="white-space:pre-wrap">'+esc(a.sop)+'</p>'+(a.cost?'<small>Cost: '+esc(a.cost)+'</small>':'')+'</div>':'<div class="empty">No approved release yet.</div>')}
+function approve(){if(v().released)return;let name=nextName(true);if(!confirm('Approve '+v().name+' as '+name+'?'))return;let x=copy(v());x.parent=v().name;x.parentId=v().id;x.id=uid();x.name=name;x.released=true;delete x.recipeTransfer;p().approved=copy(x);recordVersion(p(),x.name);p().versions.push(x);p().selected=p().versions.length-1;p().compareIds=[...new Set([...p().compareIds,x.id])];render(true)}
 function draw(){
- if($('total'))$('total').textContent='Total '+v().ingredients.reduce((sum,a)=>sum+(+a.g||0),0).toFixed(1)+' g';
+ if($('total'))$('total').textContent='Total '+v().ingredients.reduce((sum,a)=>sum+(+gramsForAmount(ingredientAmount(a))||0),0).toFixed(1)+' g';
+ drawTransfer();
  let series=getSeries();radar('radar',flavorAxes,series);radar('structure',structuralAxes,series);if($('radarLegend'))$('radarLegend').innerHTML=series.length?legend(series):'<span>Select versions to compare</span>';
  if($('comparisonTable'))$('comparisonTable').innerHTML='<table><thead><tr><th>Version</th>'+axes.map(a=>'<th>'+a+'</th>').join('')+'</tr></thead><tbody>'+series.map(s=>'<tr><td>'+esc(s.name)+'</td>'+s.scores.map(n=>'<td>'+valueText(n)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
  drawTimeline();drawRobust();
@@ -730,7 +850,7 @@ function finishInitialSync(){
  if(sync.initialConfirmed||!sync.ready||sync.conflict)return;
  sync.initialConfirmed=true;clearTimeout(sync.startupTimer);render();document.body.classList.remove('sync-pending');$('startupGate').hidden=true;
 }
-function syncStatus(text){sync.phase=text;if(!sync.initialConfirmed){$('startupMessage').textContent=text;if(sync.error||sync.conflict){$('startupRetry').hidden=false;$('startupDetails').hidden=false}}if($('syncDialog')?.open)drawSyncDetails()}
+function syncStatus(text){sync.phase=text;if(!sync.initialConfirmed){$('startupMessage').textContent=text;if(sync.error||sync.conflict){$('startupRetry').hidden=false;$('startupDetails').hidden=false}}if($('syncDialog')?.open)drawSyncDetails();drawTransfer()}
 function cacheLocal(){try{localStorage.setItem(STORAGE,JSON.stringify(db));return true}catch(_){return false}}
 function setBase(revision,payload){sync.base={databaseURL:FIREBASE_CONFIG.databaseURL,revision,payload};try{localStorage.setItem(SYNC_KEY,JSON.stringify(sync.base))}catch(_){}}
 function readRemote(raw){
